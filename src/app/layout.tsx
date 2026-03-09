@@ -1,21 +1,21 @@
-import type { Metadata, Viewport } from "next";
+import type {Metadata, Viewport} from "next";
 import React from "react";
 import "./globals.css";
 
-const siteUrl = "https://macos.gabriaile.dev";
+const siteUrl = "https://mpid.gabriaile.dev/";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: {
-        default: "macOS Web – A macOS-like desktop in your browser",
-        template: "%s · macOS Web",
+        default: "HPI Workstation – Locked Session",
+        template: "%s · HPI Workstation",
     },
     description:
-        "A macOS-like desktop environment built with Next.js and React. Run apps, manage windows, and even play DOOM directly in your browser.",
-    applicationName: "macOS Web",
+        "Internal research workstation of the Hidden Planck Institute. Session locked. Access restricted data and recover the research environment.",
+    applicationName: "HPI Workstation",
     generator: "Next.js",
     keywords: [
-        "macOS Web",
+        "HPI Workstation",
         "web desktop",
         "browser OS",
         "Next.js app",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         "window manager",
         "DOOM",
     ],
-    authors: [{ name: "Gabriel Filiot", url: "https://gabriaile.dev" }],
+    authors: [{name: "Gabriel Filiot", url: "https://gabriaile.dev"}],
     creator: "Gabriel Filiot",
     alternates: {
         canonical: siteUrl,
@@ -31,16 +31,16 @@ export const metadata: Metadata = {
     openGraph: {
         type: "website",
         url: siteUrl,
-        title: "macOS Web – A macOS-like Desktop in Your Browser",
+        title: "HPI Research Workstation – Locked Session",
         description:
-            "Experience a macOS-inspired desktop environment built with modern web technologies. Apps, windows, animations, and even DOOM.",
-        siteName: "macOS Web",
+            "Access the internal workstation of a research lab. The session is locked and the system awaits authentication.",
+        siteName: "HPI Workstation",
         images: [
             {
-                url: `${siteUrl}/desktop.webp`,
+                url: `${siteUrl}/desktop1.webp`,
                 width: 1200,
                 height: 630,
-                alt: "macOS Web Desktop Preview",
+                alt: "HPI Research Workstation Interface",
             },
         ],
         locale: "en_US",
@@ -48,23 +48,15 @@ export const metadata: Metadata = {
 
     twitter: {
         card: "summary_large_image",
-        title: "macOS Web – Run a Desktop in Your Browser",
+        title: "HPI Workstation – Locked Research Terminal",
         description:
-            "A macOS-like desktop built with Next.js and React. Windows, apps, and DOOM directly in your browser.",
-        creator: "@gaaab_gab1",
-        images: ["/desktop.webp"],
+            "A locked research workstation interface used for scientific investigations.",
+        images: ["/desktop1.webp"],
     },
 
     robots: {
-        index: true,
-        follow: true,
-        googleBot: {
-            index: true,
-            follow: true,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-            "max-video-preview": -1,
-        },
+        index: false,
+        follow: false,
     },
 
     icons: {
@@ -84,8 +76,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({
-    children,
-}: Readonly<{
+                                       children,
+                                   }: Readonly<{
     children: React.ReactNode;
 }>) {
     if (process.env.NODE_ENV === "test" && typeof window !== "undefined") {
@@ -96,7 +88,7 @@ export default function RootLayout({
 
     return (
         <html lang="en">
-            <body className={`antialiased`}>{children}</body>
+        <body className={`antialiased`}>{children}</body>
         </html>
     );
 }

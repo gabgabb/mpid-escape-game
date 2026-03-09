@@ -131,7 +131,7 @@ It is intentionally **not backed by a real filesystem or backend**, allowing ful
 
 ## Screenshots
 
-![Demo](public/img.webp)
+![Demo](public/desktop1.webp)
 
 ---
 
