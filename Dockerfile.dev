@@ -17,5 +17,5 @@ RUN yarn install
 # Copier le reste du projet
 COPY . .
 
-EXPOSE 3000
-CMD ["yarn", "dev"]
+EXPOSE 3001
+CMD ["yarn", "dev", "-p", "3001"]
