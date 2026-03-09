@@ -1,4 +1,4 @@
-import type {Metadata, Viewport} from "next";
+import type { Metadata, Viewport } from "next";
 import React from "react";
 import "./globals.css";
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         "window manager",
         "DOOM",
     ],
-    authors: [{name: "Gabriel Filiot", url: "https://gabriaile.dev"}],
+    authors: [{ name: "Gabriel Filiot", url: "https://gabriaile.dev" }],
     creator: "Gabriel Filiot",
     alternates: {
         canonical: siteUrl,
@@ -76,19 +76,21 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
+    children,
+}: Readonly<{
     children: React.ReactNode;
 }>) {
     if (process.env.NODE_ENV === "test" && typeof window !== "undefined") {
-        // @ts-ignore
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-expect-error
+        // eslint-disable-next-line react-hooks/immutability
         window.__coverage__ = {};
         document.documentElement.setAttribute("data-e2e", "true");
     }
 
     return (
         <html lang="en">
-        <body className={`antialiased`}>{children}</body>
+            <body className={`antialiased`}>{children}</body>
         </html>
     );
 }
