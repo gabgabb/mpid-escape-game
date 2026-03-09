@@ -132,7 +132,7 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
 
     hydrate: async () => {
         let unlocked = false;
-        const [snap] = await Promise.all([
+        const [snap, lockConfig] = await Promise.all([
             loadSnapshot(),
             fetch("/api/lock-config").then((r) => r.json()),
             fetch("/api/session", { credentials: "same-origin" })
@@ -146,6 +146,7 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
         set({
             ...DEFAULT_STATE,
             ...snap,
+            lockConfig,
             isLocked: !unlocked,
             cwd: FS.getCwd(),
             hydrated: true,
