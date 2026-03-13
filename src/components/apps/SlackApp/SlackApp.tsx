@@ -3,13 +3,8 @@ import { InputSlack } from "@/src/components/apps/SlackApp/components/InputSlack
 import { MessageList } from "@/src/components/apps/SlackApp/components/MessageList";
 import { Sidebar } from "@/src/components/apps/SlackApp/components/Sidebar";
 import { useActiveConversation } from "@/src/components/apps/SlackApp/hooks/useActiveConversation";
-import { useChatEvents } from "@/src/components/apps/SlackApp/hooks/useChatEvents";
-import { useSlackIntro } from "@/src/components/apps/SlackApp/hooks/useSlackIntro";
 
 export function SlackApp() {
-    const { handleChatEvent } = useChatEvents();
-    useSlackIntro(handleChatEvent);
-
     const {
         conversations,
         activeConversation,

@@ -275,20 +275,20 @@ export const INTRO_SEQUENCE = [
     {
         authorId: "unknown",
         content: "Can you hear me?",
-        typing: 1500,
-        delay: 2000,
+        typing: 3000,
+        delay: 4000,
     },
     {
         authorId: "unknown",
         content: "Good. Don’t panic.",
-        typing: 2000,
-        delay: 2000,
+        typing: 3000,
+        delay: 4000,
     },
     {
         authorId: "unknown",
         content: "You need to follow my instructions carefully.",
-        typing: 2500,
-        delay: 2000,
+        typing: 3500,
+        delay: 4000,
     },
 ];
 

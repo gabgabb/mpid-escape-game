@@ -42,7 +42,7 @@ button, [role="button"] {
 }
 
 ::-ms-reveal {
-    filter: invert(100%);
+    background: var(--background);
 }
 
 html, body {
@@ -162,8 +162,57 @@ html:not([data-theme]) {
 }
 
 html.theme-switching {
-  background-color: var(--background);
+    background-color: var(--background);
 }
 
+/* Toast container position */
+.Toastify__toast-container {
+    bottom: 24px;
+    right: 24px;
+}
+
+/* Toast */
+.Toastify__toast {
+    background: var(--window);
+    color: var(--text-primary);
+    border: 1px solid var(--border-soft);
+    backdrop-filter: blur(20px);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow-window);
+    font-family: var(--font-system), serif;
+}
+
+/* Hover */
+.Toastify__toast:hover {
+    background: var(--window-strong);
+}
+
+/* Title */
+.toast-title {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Message */
+.toast-message {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Progress bar */
+.Toastify__progress-bar {
+    background: var(--text-secondary);
+    opacity: 0.35;
+}
+
+/* Close button */
+.Toastify__close-button {
+    color: var(--text-secondary);
+}
+
+.Toastify__close-button:hover {
+    color: var(--text-primary);
+}
 
 

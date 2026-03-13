@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NEXT_ENV === "dev";
-const isTest = process.env.NEXT_ENV === "test";
 
 const nextConfig: NextConfig = {
     reactStrictMode: isDev,
@@ -22,13 +21,6 @@ const nextConfig: NextConfig = {
                 pathname: "/9.x/**",
             },
         ],
-    },
-    compiler: {
-        removeConsole: isTest
-            ? false
-            : {
-                  exclude: ["error"],
-              },
     },
 };
 

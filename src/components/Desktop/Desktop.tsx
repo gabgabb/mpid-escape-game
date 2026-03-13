@@ -1,5 +1,6 @@
 "use client";
 
+import { useChatEvents } from "@/src/components/apps/SlackApp/hooks/useChatEvents";
 import { DesktopContextMenu } from "@/src/components/Desktop/DesktopContextMenu";
 import { DesktopIcons } from "@/src/components/Desktop/DesktopIcons";
 import { WindowManager } from "@/src/components/Desktop/WindowManager";
@@ -9,9 +10,11 @@ import { WifiPanel } from "@/src/components/Settings/WifiPanel";
 import { Dock } from "@/src/components/UI/Dock/Dock";
 import { MenuBar } from "@/src/components/UI/MenuBar";
 import { DOCK_RESERVED, MENU_BAR_HEIGHT } from "@/src/core/ui/ui-constants";
+import { useGameEngine } from "@/src/hooks/useGameEngine";
 import { useDesktopStore } from "@/src/store/desktop-store";
 import { AnimatePresence } from "framer-motion";
 import React, { useCallback, useState } from "react";
+import { Slide, ToastContainer } from "react-toastify";
 
 export function Desktop() {
     const [ctx, setCtx] = useState<{ open: boolean; x: number; y: number }>({
@@ -22,6 +25,7 @@ export function Desktop() {
     const openApp = useDesktopStore((s) => s.openApp);
     const activePanel = useDesktopStore((s) => s.ui.activePanel);
     const togglePanel = useDesktopStore((s) => s.togglePanel);
+    const theme = useDesktopStore((s) => s.settings.theme);
 
     const closeCtx = useCallback(() => {
         setCtx((s) => ({ ...s, open: false }));
@@ -30,6 +34,9 @@ export function Desktop() {
     const audioPanelOpen = activePanel === "audio";
     const wifiPanelOpen = activePanel === "wifi";
     const appearancePanelOpen = activePanel === "appearance";
+
+    const { handleChatEvent } = useChatEvents();
+    useGameEngine(handleChatEvent);
 
     return (
         <main
@@ -77,6 +84,19 @@ export function Desktop() {
             <div className="absolute inset-x-0 top-(--menu-bar-height) bottom-(--dock-height)">
                 <WindowManager />
             </div>
+            <ToastContainer
+                containerId="desktop"
+                position="top-right"
+                style={{ top: "60px" }}
+                autoClose={10000}
+                transition={Slide}
+                hideProgressBar
+                closeOnClick
+                draggable
+                limit={4}
+                theme={theme}
+                stacked
+            />
             <Dock />
 
             <DesktopContextMenu

@@ -4,11 +4,16 @@ import { AccessDenied } from "@/src/components/apps/SafariApp/pages/AccessDenied
 import { ErrorPage } from "@/src/components/apps/SafariApp/pages/ErrorPage";
 import { GooglePage } from "@/src/components/apps/SafariApp/pages/GooglePage";
 import { GoogleSearch } from "@/src/components/apps/SafariApp/pages/GoogleSearch";
+import { AuroraManuscriptPage } from "@/src/components/apps/SafariApp/pages/internal/AuroraManuscriptPage";
 import { AuroraPage } from "@/src/components/apps/SafariApp/pages/internal/AuroraPage";
+import { AuroraProjectPage } from "@/src/components/apps/SafariApp/pages/internal/AuroraProjectPage";
+import { LabFolderDashboard } from "@/src/components/apps/SafariApp/pages/internal/LabFolderDashboard";
+import { LabFolderLoginPage } from "@/src/components/apps/SafariApp/pages/internal/LabFolderLoginPage";
 import { Log01Page } from "@/src/components/apps/SafariApp/pages/internal/Log01Page";
 import { PublicPage } from "@/src/components/apps/SafariApp/pages/internal/PublicPage";
 import { SafariHome } from "@/src/components/apps/SafariApp/pages/SafariHome";
 import { SafariController } from "@/src/core/apps/types";
+import { useDesktopStore } from "@/src/store/desktop-store";
 import React from "react";
 
 type InternalRoute = {
@@ -20,6 +25,14 @@ const internalRoutes: Record<string, InternalRoute> = {
     "public.internal": { component: PublicPage },
     "log01.internal": { component: Log01Page },
     "aurora.internal": { component: AuroraPage, requiresLevel: 2 },
+    "labfolder.internal": { component: LabFolderLoginPage },
+    "labfolder.internal/dashboard": { component: LabFolderDashboard },
+    "labfolder.internal/dashboard/projects/aurora": {
+        component: AuroraProjectPage,
+    },
+    "labfolder.internal/dashboard/projects/aurora/manuscript": {
+        component: AuroraManuscriptPage,
+    },
 };
 
 export function SafariContent({ safari }: { safari: SafariController }) {
@@ -52,14 +65,27 @@ export function SafariContent({ safari }: { safari: SafariController }) {
                     break;
                 }
 
-                const internalRoute = internalRoutes[hostname];
+                const path = `${hostname}${url.pathname}`;
+                const internalRoute =
+                    internalRoutes[path] ?? internalRoutes[hostname];
+
                 if (internalRoute) {
+                    if (hostname === "labfolder.internal") {
+                        const logged = useDesktopStore.getState().labFolderAuth;
+
+                        if (!logged && path !== "labfolder.internal") {
+                            Page = <LabFolderLoginPage safari={safari} />;
+                            break;
+                        }
+                    }
+
                     if (!safari.hasAccess(internalRoute.requiresLevel)) {
                         Page = <AccessDenied />;
                     } else {
                         const Component = internalRoute.component;
                         Page = <Component safari={safari} />;
                     }
+
                     break;
                 }
 

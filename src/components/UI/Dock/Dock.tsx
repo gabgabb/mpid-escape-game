@@ -24,6 +24,10 @@ export function Dock() {
         [windows],
     );
 
+    const slackUnread = useDesktopStore((s) =>
+        s.slack.conversations.reduce((acc, c) => acc + c.unreadCount, 0),
+    );
+
     const mouseX = useMotionValue(Infinity);
     const dockRef = useRef<HTMLDivElement | null>(null);
 
@@ -67,11 +71,13 @@ export function Dock() {
         >
             <div data-testid="dock" className="flex items-end">
                 {dockApps.map((app) => {
+                    const badge = app.id === "slack" ? slackUnread : 0;
                     const isOpen = openAppIds.has(app.id);
                     return (
                         <DockIconButton
                             key={app.id}
                             app={app}
+                            badge={badge}
                             isOpen={isOpen}
                             bouncing={bouncing === app.id}
                             hovered={hoveredId === app.id}

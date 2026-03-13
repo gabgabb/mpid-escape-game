@@ -1,6 +1,17 @@
 function getSpecificResults(query: string) {
     const q = query.toLowerCase();
 
+    if (q.includes("labfolder")) {
+        return [
+            {
+                title: "Labfolder Login – MPI-CBG",
+                url: "https://labfolder.internal",
+                description: "Internal access portal for laboratory notebooks.",
+                priority: 25,
+            },
+        ];
+    }
+
     if (q.includes("aurora")) {
         return [
             {
