@@ -5,6 +5,7 @@ import Image from "next/image";
 
 export function DockIconButton({
     app,
+    badge,
     isOpen,
     bouncing,
     onHover,
@@ -13,6 +14,7 @@ export function DockIconButton({
     datatestid = app.id,
 }: {
     app: AppDefinition;
+    badge: number;
     isOpen: boolean;
     bouncing: boolean;
     hovered: boolean;
@@ -50,14 +52,21 @@ export function DockIconButton({
                         transition={{ duration: 0.45 }}
                     >
                         {typeof icon === "string" ? (
-                            <Image
-                                src={icon}
-                                alt={app.title}
-                                width={56}
-                                height={56}
-                                loading="eager"
-                                className="pointer-events-none drop-shadow-md select-none"
-                            />
+                            <>
+                                <Image
+                                    src={icon}
+                                    alt={app.title}
+                                    width={56}
+                                    height={56}
+                                    loading="eager"
+                                    className="pointer-events-none drop-shadow-md select-none"
+                                />
+                                {badge > 0 && (
+                                    <div className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+                                        {badge}
+                                    </div>
+                                )}
+                            </>
                         ) : (
                             <div className="size-12">{icon}</div>
                         )}

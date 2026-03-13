@@ -1,3 +1,4 @@
+import { SafariLocation } from "@/src/components/apps/SafariApp/safari.state";
 import { Conversation, CONVERSATIONS } from "@/src/core/apps/chatData";
 import { APP_REGISTRY } from "@/src/core/apps/registry";
 import {
@@ -8,7 +9,8 @@ import {
     Wallpaper,
     WindowInstance,
 } from "@/src/core/apps/types";
-import { FS } from "@/src/core/fs/fs.service";
+import { FS, restoreGameData } from "@/src/core/fs/fs.service";
+import { GameStage } from "@/src/core/game/game-engine";
 import { AccentColor } from "@/src/core/ui/ui-constants";
 import { bringToFront, updateWindow } from "@/src/helpers/desktop.helpers";
 import { loadSnapshot, saveSnapshot } from "@/src/store/persist";
@@ -57,7 +59,13 @@ const DEFAULT_STATE: DesktopSnapshot = {
     progress: {
         slackIntroPlayed: false,
         clearanceLevel: 0,
+        stage: "intro",
+        flags: {} as Record<string, boolean>,
+        puzzlesSolved: [] as string[],
     },
+    labFolderAuth: false,
+    safariHistory: [{ kind: "home" }],
+    safariIndex: 0,
     slack: {
         conversations: CONVERSATIONS,
         typing: null,
@@ -113,12 +121,20 @@ export type DesktopState = DesktopSnapshot & {
     togglePanel: (panel: "audio" | "wifi" | "appearance" | null) => void;
 
     markSlackIntroPlayed: () => void;
+    setGameStage: (stage: GameStage) => void;
+    setGameFlag: (flag: string) => void;
+    solvePuzzle: (id: string) => void;
+    setClearanceLevel: (level: number) => void;
+    incrementClearance: () => void;
+
+    setSafariHistory: (history: SafariLocation[], index: number) => void;
+
+    loginLabFolder: () => void;
+    logoutLabFolder: () => void;
+
     setSlackConversations: (
         updater: (prev: Conversation[]) => Conversation[],
     ) => void;
-
-    setClearanceLevel: (level: number) => void;
-    incrementClearance: () => void;
 
     startTyping: (conversationId: string, authorId: string) => void;
     stopTyping: () => void;
@@ -151,6 +167,7 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
             cwd: FS.getCwd(),
             hydrated: true,
         });
+        restoreGameData();
 
         if (snap?.activeFile) {
             get().openApp("preview");
@@ -392,6 +409,59 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
                 slackIntroPlayed: true,
             },
         }));
+        persistDesktop(get);
+    },
+
+    setGameStage: (stage) => {
+        set(
+            (s): Partial<DesktopState> => ({
+                progress: {
+                    ...s.progress,
+                    stage,
+                },
+            }),
+        );
+        persistDesktop(get);
+    },
+
+    setGameFlag: (flag) => {
+        set((s) => ({
+            progress: {
+                ...s.progress,
+                flags: {
+                    ...s.progress.flags,
+                    [flag]: true,
+                },
+            },
+        }));
+        persistDesktop(get);
+    },
+
+    solvePuzzle: (id) => {
+        set((s) => ({
+            progress: {
+                ...s.progress,
+                puzzlesSolved: [...s.progress.puzzlesSolved, id],
+            },
+        }));
+        persistDesktop(get);
+    },
+
+    loginLabFolder: () => {
+        set({ labFolderAuth: true });
+        persistDesktop(get);
+    },
+
+    logoutLabFolder: () => {
+        set({ labFolderAuth: false });
+        persistDesktop(get);
+    },
+
+    setSafariHistory: (history, index) => {
+        set({
+            safariHistory: history,
+            safariIndex: index,
+        });
         persistDesktop(get);
     },
 

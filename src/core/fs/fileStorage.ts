@@ -1,4 +1,5 @@
 import { FS } from "@/src/core/fs/fs.service";
+import { FsNode } from "@/src/core/fs/types";
 
 export const FileStorage = {
     async readText(path: string[]) {
@@ -18,5 +19,13 @@ export const FileStorage = {
     async stat(path: string[]) {
         const node = FS.getNode(path);
         return node?.type ?? null;
+    },
+
+    async addDir(
+        path: string[],
+        name: string,
+        children: Record<string, FsNode>,
+    ) {
+        FS.addDir(path, name, children);
     },
 };

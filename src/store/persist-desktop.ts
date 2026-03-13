@@ -14,6 +14,9 @@ export function persistDesktop(get: () => DesktopState) {
         progress,
         slack,
         activeFile,
+        labFolderAuth,
+        safariHistory,
+        safariIndex,
     } = get();
 
     saveSnapshot({
@@ -28,5 +31,8 @@ export function persistDesktop(get: () => DesktopState) {
         progress,
         slack,
         activeFile,
+        labFolderAuth,
+        safariHistory,
+        safariIndex,
     });
 }

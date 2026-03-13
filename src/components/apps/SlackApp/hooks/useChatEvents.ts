@@ -1,5 +1,6 @@
 import { addMessageToConversation } from "@/src/components/apps/SlackApp/logic/MessageFunctions";
 import { ChatEvent } from "@/src/core/apps/chatData";
+import { notify } from "@/src/core/ui/notifications";
 import { useDesktopStore } from "@/src/store/desktop-store";
 
 export function useChatEvents() {
@@ -25,6 +26,11 @@ export function useChatEvents() {
                         event.message,
                     ),
                 );
+                notify({
+                    title: "Unknown",
+                    message: event.message.content,
+                    app: "slack",
+                });
                 break;
         }
     }

@@ -1,5 +1,7 @@
 import { APP_ICONS } from "@/src/core/apps/icon-map";
 import { APP_REGISTRY } from "@/src/core/apps/registry";
+import { auroraDataset } from "@/src/core/game/aurora-dataset";
+import { useDesktopStore } from "@/src/store/desktop-store";
 import { resolvePath } from "./resolve";
 import { FsNode } from "./types";
 
@@ -39,7 +41,7 @@ const applicationsDir: FsNode = {
     ),
 };
 
-let root: FsNode = {
+const root: FsNode = {
     type: "dir",
     children: {
         home: {
@@ -181,6 +183,22 @@ export const FS = {
         return node.content;
     },
 
+    addDir(path: string[], name: string, children: Record<string, FsNode>) {
+        let node: FsNode = root;
+
+        for (const p of path) {
+            if (node.type !== "dir") return;
+            node = node.children[p];
+        }
+
+        if (node.type !== "dir") return;
+
+        node.children[name] = {
+            type: "dir",
+            children,
+        };
+    },
+
     // writeFile(path: string, content: string) {
     //     const { node } = resolvePath(root, cwd, path);
     //     if (!node || node.type !== "file") {
@@ -217,3 +235,17 @@ export const FS = {
         return results;
     },
 };
+
+export function restoreGameData() {
+    const state = useDesktopStore.getState();
+
+    if (state.progress.flags["auroraDatasetUnlocked"]) {
+        if (!FS.getNode(["home", "user", "Downloads", "Aurora_dataset"])) {
+            FS.addDir(
+                ["home", "user", "Downloads"],
+                "Aurora_dataset",
+                auroraDataset,
+            );
+        }
+    }
+}

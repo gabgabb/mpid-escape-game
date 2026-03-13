@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useDesktopStore } from "@/src/store/desktop-store";
+import { useEffect, useMemo, useState } from "react";
 
 export type SafariLocation =
     | { kind: "home" }
@@ -41,16 +42,18 @@ function locationToInput(loc: SafariLocation): string {
 }
 
 export function useSafariState() {
-    const [inputValue, setInputValue] = useState("");
+    const [inputValue, setInputValue] = useState<string>("");
     const [clearanceLevel, setClearanceLevel] = useState(0);
 
-    const [history, setHistory] = useState<SafariLocation[]>([
-        { kind: "home" },
-    ]);
-    const [index, setIndex] = useState(0);
-    const [isLoading, setIsLoading] = useState(false);
+    const history = useDesktopStore((s) => s.safariHistory);
+    const index = useDesktopStore((s) => s.safariIndex);
+    const setSafariHistory = useDesktopStore((s) => s.setSafariHistory);
 
-    const location = history[index];
+    const location = useMemo(() => {
+        return history[index] ?? { kind: "home" };
+    }, [history, index]);
+
+    const [isLoading, setIsLoading] = useState<boolean>(false);
 
     const hasAccess = (required?: number) =>
         !required || clearanceLevel >= required;
@@ -63,8 +66,11 @@ export function useSafariState() {
         setIsLoading(true);
 
         setTimeout(() => {
-            setHistory((prev) => [...prev.slice(0, index + 1), loc]);
-            setIndex((prev) => prev + 1);
+            const newHistory = [...history.slice(0, index + 1), loc];
+            const newIndex = newHistory.length - 1;
+
+            setSafariHistory(newHistory, newIndex);
+
             setIsLoading(false);
         }, 400);
     };
@@ -84,8 +90,17 @@ export function useSafariState() {
         setInputValue,
         currentInput: locationToInput(location),
         push,
-        back: () => index > 0 && setIndex(index - 1),
-        forward: () => index < history.length - 1 && setIndex(index + 1),
+        back: () => {
+            if (index > 0) {
+                setSafariHistory(history, index - 1);
+            }
+        },
+
+        forward: () => {
+            if (index < history.length - 1) {
+                setSafariHistory(history, index + 1);
+            }
+        },
         home: () => push({ kind: "home" }),
         reload: () => push(location),
         canGoBack: index > 0,
