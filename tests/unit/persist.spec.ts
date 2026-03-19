@@ -2,7 +2,7 @@ import type { DesktopSnapshot } from "@/src/core/apps/types";
 import { loadSnapshot, saveSnapshot } from "@/src/store/persist";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const STORAGE_KEY = "macos-web-desktop:v1";
+const STORAGE_KEY = "mpid-web-desktop:v1";
 
 function mockLocalStorage() {
     let store: Record<string, string> = {};
@@ -77,7 +77,7 @@ describe("persist snapshot", () => {
 
         const encoded = btoa(
             encodeURIComponent(
-                JSON.stringify(legacy) + "--macos-web-desktop-salt--",
+                JSON.stringify(legacy) + "--mpid-web-desktop-salt--",
             ),
         );
 
@@ -101,7 +101,7 @@ describe("persist snapshot", () => {
 
         const encoded = btoa(
             encodeURIComponent(
-                JSON.stringify(broken) + "--macos-web-desktop-salt--",
+                JSON.stringify(broken) + "--mpid-web-desktop-salt--",
             ),
         );
 
@@ -117,7 +117,7 @@ describe("persist snapshot", () => {
 
         const encoded = btoa(
             encodeURIComponent(
-                JSON.stringify(noTerminal) + "--macos-web-desktop-salt--",
+                JSON.stringify(noTerminal) + "--mpid-web-desktop-salt--",
             ),
         );
 

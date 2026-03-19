@@ -1,7 +1,10 @@
 "use client";
 
+import { progressBar } from "@/src/components/apps/Terminal/components/progressBar";
 import { TerminalLine } from "@/src/core/apps/types";
 import { FS } from "@/src/core/fs/fs.service";
+import { gameEngine } from "@/src/core/game/game-engine";
+import { authenticate } from "@/src/core/game/users";
 import { useDesktopStore } from "@/src/store/desktop-store";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -30,13 +33,26 @@ export function TerminalApp() {
         savedLines.length ? savedLines : [WELCOME_LINE],
     );
 
+    const [hpcStage, setHpcStage] = useState<
+        "idle" | "userid" | "password" | "command"
+    >("idle");
+
+    const [hpcUser, setHpcUser] = useState<string>("");
+    const [hpcAuth, setHpcAuth] = useState<boolean>(false);
+    const [hpcMessage, setHpcMessage] = useState<string | null>(null);
+
     const [history, setHistory] = useState<string[]>([]);
     const [historyIndex, setHistoryIndex] = useState(-1);
 
     const scrollRef = useRef<HTMLDivElement | null>(null);
     const inputRef = useRef<HTMLInputElement | null>(null);
 
-    const prompt = useMemo(() => "user@macos-web-desktop %", []);
+    const prompt = useMemo(() => {
+        if (hpcStage === "userid") return "User ID:";
+        if (hpcStage === "password") return "Password:";
+        if (hpcMessage) return `${hpcMessage}`;
+        return "user@mpid-web-desktop %";
+    }, [hpcStage, hpcMessage]);
 
     useEffect(() => {
         scrollRef.current?.scrollTo({
@@ -60,11 +76,87 @@ export function TerminalApp() {
     async function runCommand(raw: string) {
         const cmd = raw.trim();
         if (!cmd) return;
+        const state = useDesktopStore.getState();
 
-        push("out", `${prompt} ${cmd}`);
+        if (state.progress.flags["hintDatasetSent"]) {
+            state.progress.flags["terminalUsed"] = true;
+        }
+
+        if (hpcStage === "password") {
+            push("out", "Password:");
+        } else if (hpcStage === "userid") {
+            push("out", `User ID: ${cmd}`);
+        } else {
+            push("out", `${prompt} ${cmd}`);
+        }
 
         const [head, ...rest] = cmd.split(" ");
         const args = rest.join(" ").trim();
+
+        if (hpcStage === "userid") {
+            setHpcUser(cmd);
+            setHpcStage("password");
+            return;
+        }
+
+        if (hpcStage === "password") {
+            const user = authenticate(hpcUser, cmd);
+
+            if (!user || user.role !== "BioInfo") {
+                push("err", "Access denied");
+                setHpcStage("idle");
+                return;
+            }
+
+            push("info", "Access granted");
+            setHpcAuth(true);
+            setHpcStage("command");
+            setHpcMessage("What do you want to do ?");
+            return;
+        }
+
+        if (hpcStage === "command") {
+            setHpcMessage(null);
+            const lower = cmd.toLowerCase();
+
+            if (
+                ((lower.includes("verify") || lower.includes("check")) &&
+                    lower.includes("data")) ||
+                lower === "verify-data" ||
+                lower === "check dataset"
+            ) {
+                push("info", "Connecting to HPC cluster...");
+                progressBar("Loading dataset", 2000, push);
+
+                setTimeout(
+                    () => progressBar("Checking integrity", 1800, push),
+                    2200,
+                );
+                setTimeout(
+                    () => progressBar("Analyzing metadata", 1800, push),
+                    4200,
+                );
+
+                setTimeout(() => {
+                    push("err", "RAW DATA STATUS : NON COMPLIANT");
+                    push(
+                        "err",
+                        "Issues identified : Data does not meet FAIR principles.",
+                    );
+                }, 6500);
+
+                setTimeout(() => {
+                    gameEngine.trigger("command-login");
+                }, 10500);
+                setHpcStage("idle");
+                return;
+            }
+
+            push("err", "Unknown action. Retry.");
+            setHpcMessage("Hint: verify data \nWhat do you want to do ?");
+
+            return;
+        }
 
         switch (head) {
             case "help": {
@@ -72,6 +164,7 @@ export function TerminalApp() {
                 push("out", "  help                 Show this help");
                 push("out", "  clear                Clear the terminal");
                 push("out", "  date                 Print current date");
+                push("out", "  login                Login to the HPC cluster");
                 push("out", "  pwd                  Print current directory");
                 push(
                     "out",
@@ -95,6 +188,18 @@ export function TerminalApp() {
 
             case "date": {
                 push("out", new Date().toString());
+                return;
+            }
+
+            case "login": {
+                const state = useDesktopStore.getState();
+
+                if (state.progress.flags["commandLineSent"]) {
+                    push("err", "Already logged in");
+                    return;
+                }
+                push("info", "HPC secure access");
+                setHpcStage("userid");
                 return;
             }
 
@@ -191,7 +296,7 @@ export function TerminalApp() {
                             l.type === "err"
                                 ? "text-red-400"
                                 : l.type === "info"
-                                  ? "text-white/70"
+                                  ? "overflow-hidden text-white/70"
                                   : "text-white"
                         }
                     >
@@ -246,8 +351,10 @@ export function TerminalApp() {
                                 });
                             }
                         }}
-                        className="w-full bg-transparent outline-none placeholder:text-white/30"
-                        placeholder="Type a command..."
+                        className="flex self-end bg-transparent outline-none placeholder:text-white/30"
+                        placeholder={
+                            hpcStage === "idle" ? "Type a command..." : ""
+                        }
                     />
                 </div>
             </div>

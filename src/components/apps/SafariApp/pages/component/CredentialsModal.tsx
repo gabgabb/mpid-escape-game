@@ -1,26 +1,35 @@
 "use client";
 
+import { authenticate } from "@/src/core/game/users";
+import { useDesktopStore } from "@/src/store/desktop-store";
 import React, { useState } from "react";
 
 export function PICredentialsModal({
     open,
-    onClose,
+    onCloseAction,
 }: {
     open: boolean;
-    onClose: () => void;
+    onCloseAction: () => void;
 }) {
-    const [id, setId] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
-    const [rejected, setRejected] = useState(false);
+    const [id, setId] = useState<string>("");
+    const [password, setPassword] = useState<string>("");
+    const [error, setError] = useState<string>("");
+    const [rejected, setRejected] = useState<boolean>(false);
+
+    const setPIAuthenticated = useDesktopStore((s) => s.setPIAuthenticated);
 
     if (!open) return null;
 
     const submit = () => {
-        if (id === "JW" && password === "Nature2026") {
-            setRejected(true);
+        const user = authenticate(id, password);
+
+        if (!user) {
+            setError("Invalid credentials");
+        } else if (user && user.role !== "PD") {
+            setError("Only the PI can submit this manuscript");
         } else {
-            setError("Invalid PI credentials");
+            setPIAuthenticated();
+            setRejected(true);
         }
     };
 
@@ -35,7 +44,7 @@ export function PICredentialsModal({
                 {!rejected && (
                     <form onSubmit={handleSubmit}>
                         <h1 className="mb-6 text-xl font-bold text-(--text-primary)">
-                            PI Credentials Required
+                            PI credentials required
                         </h1>
 
                         <input
@@ -60,7 +69,7 @@ export function PICredentialsModal({
                         <div className="flex gap-2">
                             <button
                                 type="button"
-                                onClick={onClose}
+                                onClick={onCloseAction}
                                 className="flex-1 rounded-md bg-(--button-secondary-bg) py-2"
                             >
                                 Cancel
@@ -100,12 +109,12 @@ export function PICredentialsModal({
                             <ul className="list-disc space-y-1 pl-4 text-(--text-secondary)">
                                 <li>Image duplication detected</li>
                                 <li>Raw data request could not be satisfied</li>
-                                <li> Please verify the datas </li>
+                                <li> Please verify the data </li>
                             </ul>
                         </div>
 
                         <button
-                            onClick={onClose}
+                            onClick={onCloseAction}
                             className="w-full rounded-md bg-blue-500 py-2 text-white hover:bg-blue-600"
                         >
                             Close

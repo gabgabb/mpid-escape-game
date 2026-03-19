@@ -1,3 +1,5 @@
+import { Role } from "@/src/core/game/users";
+
 export const USER_COLORS = [
     "text-red-500",
     "text-orange-500",
@@ -82,6 +84,7 @@ export type Conversation = {
     description?: string;
     participants?: string[];
     unlocked: boolean;
+    requiredRole?: Role;
     unreadCount: number;
     messages: Message[];
 };
@@ -198,6 +201,27 @@ export const CONVERSATIONS: Conversation[] = [
         ],
     },
     {
+        id: "ethics-group",
+        name: "ethics-group",
+        type: "channel",
+        unlocked: false,
+        requiredRole: "CO",
+        unreadCount: 0,
+        description: "Restricted ethics compliance channel",
+        participants: ["thomas", "system", "lea"],
+        messages: [
+            {
+                id: "e1",
+                authorId: "system",
+                content:
+                    "🔒 Channel restricted: Compliance clearance required.",
+                timestamp: "08:00",
+                date: "2026-01-27",
+                type: "system",
+            },
+        ],
+    },
+    {
         id: "incidents",
         name: "incidents",
         type: "channel",
@@ -274,21 +298,241 @@ export const CONVERSATIONS: Conversation[] = [
 export const INTRO_SEQUENCE = [
     {
         authorId: "unknown",
-        content: "Can you hear me?",
+        content: "Is someone seeing this?",
         typing: 3000,
         delay: 4000,
     },
     {
         authorId: "unknown",
-        content: "Good. Don’t panic.",
+        content: "Don’t panic.",
         typing: 3000,
         delay: 4000,
     },
     {
         authorId: "unknown",
-        content: "You need to follow my instructions carefully.",
+        content: "The lockdown protocol is activated.",
         typing: 3500,
         delay: 4000,
+    },
+    {
+        authorId: "unknown",
+        content: "This wasn't supposed to happen.",
+        typing: 3500,
+        delay: 4000,
+    },
+    {
+        authorId: "unknown",
+        content: "Everything is in my notes in my lab coat!",
+        typing: 3500,
+        delay: 4000,
+    },
+];
+
+export const HINT_SEQUENCE_AFTER_INTRO_1 = [
+    {
+        authorId: "unknown",
+        content: "The terminal won't help you much.",
+        typing: 3000,
+        delay: 3000,
+    },
+    {
+        authorId: "unknown",
+        content: "The lab notebook system was online.",
+        typing: 3000,
+        delay: 3500,
+    },
+    {
+        authorId: "unknown",
+        content: "Try using the browser.",
+        typing: 2500,
+        delay: 3000,
+    },
+];
+
+export const HINT_SEQUENCE_AFTER_INTRO_2 = [
+    {
+        authorId: "unknown",
+        content: "Search for LabFolder.",
+        typing: 3000,
+        delay: 3500,
+    },
+    {
+        authorId: "unknown",
+        content: "That's where the dataset should appear.",
+        typing: 3000,
+        delay: 3500,
+    },
+];
+
+export const HINT_SEQUENCE_AFTER_INTRO_3 = [
+    {
+        authorId: "unknown",
+        content: "You're close.",
+        typing: 2500,
+        delay: 3000,
+    },
+    {
+        authorId: "unknown",
+        content: "Everyone has access.",
+        typing: 3500,
+        delay: 3500,
+    },
+    {
+        authorId: "unknown",
+        content: "Reorder the protocol pages.",
+        typing: 3500,
+        delay: 4000,
+    },
+    {
+        authorId: "unknown",
+        content: "Are you sure that everything is written with the same pen?",
+        typing: 3000,
+        delay: 4000,
+    },
+];
+
+export const HINT_SEQUENCE_AFTER_INTRO_4 = [
+    {
+        authorId: "unknown",
+        content:
+            "Good. You managed to access LabFolder, you’re on the right track.",
+        typing: 3500,
+        delay: 3000,
+    },
+    {
+        authorId: "unknown",
+        content: "I prepared a manuscript. It is ready to submit.",
+        typing: 3500,
+        delay: 3500,
+    },
+    {
+        authorId: "unknown",
+        content: "Project AURORA.",
+        typing: 2500,
+        delay: 4000,
+    },
+    {
+        authorId: "unknown",
+        content: "Only the lab director had permission to submit it.",
+        typing: 3500,
+        delay: 4000,
+    },
+];
+
+export const HINT_SEQUENCE_AFTER_INTRO_4_5 = [
+    {
+        authorId: "unknown",
+        content: "The conclusions seem too perfect… almost suspicious.",
+        typing: 3500,
+        delay: 3000,
+    },
+    {
+        authorId: "unknown",
+        content: "You should verify the data behind the figures.",
+        typing: 3500,
+        delay: 2500,
+    },
+];
+
+export const HINT_SEQUENCE_AFTER_INTRO_4_8 = [
+    {
+        authorId: "unknown",
+        content: "The raw data is not in the manuscript.",
+        typing: 3500,
+        delay: 3000,
+    },
+    {
+        authorId: "unknown",
+        content: "Check the downloaded files… you might find inconsistencies.",
+        typing: 3500,
+        delay: 2500,
+    },
+];
+
+export const HINT_SEQUENCE_AFTER_INTRO_5 = [
+    {
+        authorId: "unknown",
+        content:
+            "You downloaded the data. Maybe you could use the HPC to verify it.",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content: "Try accessing the HPC terminal and verify the data.",
+        typing: 3000,
+        delay: 2000,
+    },
+];
+
+export const COMMAND_LINE = [
+    {
+        authorId: "unknown",
+        content: "The issue was known.",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content: "We discussed about this in the ethics group.",
+        typing: 3500,
+        delay: 3000,
+    },
+    {
+        authorId: "unknown",
+        content: "The evidences are there.",
+        typing: 3000,
+        delay: 3500,
+    },
+];
+
+export const END_ACT_1 = [
+    {
+        authorId: "unknown",
+        content:
+            "Reconstruct how the decision to proceed was justified, despite lacking ethical approval.",
+        typing: 4500,
+        delay: 3000,
+    },
+    {
+        authorId: "unknown",
+        content: "Open the enveloppe.",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content:
+            "Find what happened. You should check this link : https://idr.internal",
+        typing: 2500,
+        delay: 3000,
+    },
+];
+
+export const END_ACT_2 = [
+    {
+        authorId: "unknown",
+        content: "What are we gonna do?",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content: "We can't publish this.",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content: "But I need this paper for my career.",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content: "Maybe the secondary impact can save us.",
+        typing: 2500,
+        delay: 2000,
     },
 ];
 

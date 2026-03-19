@@ -1,6 +1,5 @@
 "use client";
 
-import { useChatEvents } from "@/src/components/apps/SlackApp/hooks/useChatEvents";
 import { DesktopContextMenu } from "@/src/components/Desktop/DesktopContextMenu";
 import { DesktopIcons } from "@/src/components/Desktop/DesktopIcons";
 import { WindowManager } from "@/src/components/Desktop/WindowManager";
@@ -10,7 +9,7 @@ import { WifiPanel } from "@/src/components/Settings/WifiPanel";
 import { Dock } from "@/src/components/UI/Dock/Dock";
 import { MenuBar } from "@/src/components/UI/MenuBar";
 import { DOCK_RESERVED, MENU_BAR_HEIGHT } from "@/src/core/ui/ui-constants";
-import { useGameEngine } from "@/src/hooks/useGameEngine";
+import { useGameIntro } from "@/src/hooks/useGameIntro";
 import { useDesktopStore } from "@/src/store/desktop-store";
 import { AnimatePresence } from "framer-motion";
 import React, { useCallback, useState } from "react";
@@ -35,8 +34,7 @@ export function Desktop() {
     const wifiPanelOpen = activePanel === "wifi";
     const appearancePanelOpen = activePanel === "appearance";
 
-    const { handleChatEvent } = useChatEvents();
-    useGameEngine(handleChatEvent);
+    useGameIntro();
 
     return (
         <main
@@ -81,16 +79,19 @@ export function Desktop() {
 
             <DesktopIcons />
 
-            <div className="absolute inset-x-0 top-(--menu-bar-height) bottom-(--dock-height)">
+            <div className="absolute inset-0 top-(--menu-bar-height)">
                 <WindowManager />
             </div>
             <ToastContainer
                 containerId="desktop"
                 position="top-right"
+                className="h-fit"
                 style={{ top: "60px" }}
                 autoClose={10000}
                 transition={Slide}
                 hideProgressBar
+                pauseOnHover={false}
+                pauseOnFocusLoss={false}
                 closeOnClick
                 draggable
                 limit={4}

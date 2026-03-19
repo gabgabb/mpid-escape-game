@@ -13,8 +13,16 @@ export function TextFileViewer({
     const [mode, setMode] = useState<"render" | "source">("render");
 
     const ext = file.name.split(".").pop()?.toLowerCase();
-    const isHtml = ext === "html";
-    const isText = ext === "txt" || ext === "md" || ext === "css";
+    const isHtml =
+        ext === "html" || ext === "py" || ext === "R" || ext === "pynb";
+    const isText =
+        ext === "txt" ||
+        ext === "md" ||
+        ext === "css" ||
+        ext === "xlsx" ||
+        ext === "xls" ||
+        ext === "csv" ||
+        ext === "h5ad";
 
     useEffect(() => {
         let cancelled = false;
@@ -40,7 +48,7 @@ export function TextFileViewer({
         return () => {
             cancelled = true;
         };
-    }, [file.name, file.path.join("/")]);
+    }, [file.name, file.path]);
 
     if (isHtml) {
         const clean = DOMPurify.sanitize(content);

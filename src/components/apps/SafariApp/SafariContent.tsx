@@ -4,13 +4,13 @@ import { AccessDenied } from "@/src/components/apps/SafariApp/pages/AccessDenied
 import { ErrorPage } from "@/src/components/apps/SafariApp/pages/ErrorPage";
 import { GooglePage } from "@/src/components/apps/SafariApp/pages/GooglePage";
 import { GoogleSearch } from "@/src/components/apps/SafariApp/pages/GoogleSearch";
-import { AuroraManuscriptPage } from "@/src/components/apps/SafariApp/pages/internal/AuroraManuscriptPage";
-import { AuroraPage } from "@/src/components/apps/SafariApp/pages/internal/AuroraPage";
-import { AuroraProjectPage } from "@/src/components/apps/SafariApp/pages/internal/AuroraProjectPage";
-import { LabFolderDashboard } from "@/src/components/apps/SafariApp/pages/internal/LabFolderDashboard";
-import { LabFolderLoginPage } from "@/src/components/apps/SafariApp/pages/internal/LabFolderLoginPage";
-import { Log01Page } from "@/src/components/apps/SafariApp/pages/internal/Log01Page";
-import { PublicPage } from "@/src/components/apps/SafariApp/pages/internal/PublicPage";
+import { AifPage } from "@/src/components/apps/SafariApp/pages/internal/AifPage";
+import { IdrPage } from "@/src/components/apps/SafariApp/pages/internal/IdrPage";
+import { AuroraManuscriptPage } from "@/src/components/apps/SafariApp/pages/internal/LabFolder/AuroraManuscriptPage";
+import { AuroraProjectPage } from "@/src/components/apps/SafariApp/pages/internal/LabFolder/AuroraProjectPage";
+import { LabFolderDashboard } from "@/src/components/apps/SafariApp/pages/internal/LabFolder/LabFolderDashboard";
+import { LabFolderLoginPage } from "@/src/components/apps/SafariApp/pages/internal/LabFolder/LabFolderLoginPage";
+import { QCMPage } from "@/src/components/apps/SafariApp/pages/internal/QCMPage";
 import { SafariHome } from "@/src/components/apps/SafariApp/pages/SafariHome";
 import { SafariController } from "@/src/core/apps/types";
 import { useDesktopStore } from "@/src/store/desktop-store";
@@ -22,9 +22,9 @@ type InternalRoute = {
 };
 
 const internalRoutes: Record<string, InternalRoute> = {
-    "public.internal": { component: PublicPage },
-    "log01.internal": { component: Log01Page },
-    "aurora.internal": { component: AuroraPage, requiresLevel: 2 },
+    // "public.internal": { component: PublicPage },
+    // "log01.internal": { component: Log01Page },
+    // "aurora.internal": { component: AuroraPage, requiresLevel: 2 },
     "labfolder.internal": { component: LabFolderLoginPage },
     "labfolder.internal/dashboard": { component: LabFolderDashboard },
     "labfolder.internal/dashboard/projects/aurora": {
@@ -33,6 +33,9 @@ const internalRoutes: Record<string, InternalRoute> = {
     "labfolder.internal/dashboard/projects/aurora/manuscript": {
         component: AuroraManuscriptPage,
     },
+    "idr.internal": { component: IdrPage },
+    "aif.internal": { component: AifPage },
+    "qcm.internal": { component: QCMPage },
 };
 
 export function SafariContent({ safari }: { safari: SafariController }) {
@@ -112,7 +115,7 @@ export function SafariContent({ safari }: { safari: SafariController }) {
     }
 
     return (
-        <div className="relative h-full w-full">
+        <div className="relative h-full w-full overflow-hidden">
             {Page}
 
             {safari.isLoading && (

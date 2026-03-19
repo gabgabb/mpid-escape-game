@@ -1,5 +1,5 @@
+import { buildResults } from "@/src/components/apps/SafariApp/pages/component/useGenerateGoogleResults";
 import { SafariController } from "@/src/core/apps/types";
-import { buildResults } from "@/src/hooks/useGenerateGoogleResults";
 import { useMemo, useState } from "react";
 
 export function GoogleSearch({

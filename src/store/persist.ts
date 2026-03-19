@@ -1,7 +1,7 @@
 import type { DesktopSnapshot, TerminalLine } from "../core/apps/types";
 
-const STORAGE_KEY = "macos-web-desktop:v1";
-const SALT = "--macos-web-desktop-salt--";
+const STORAGE_KEY = "mpid-web-desktop:v1";
+const SALT = "--mpid-web-desktop-salt--";
 
 function encode(data: unknown): string {
     const json = JSON.stringify(data);
@@ -27,7 +27,9 @@ export function saveSnapshot(snapshot: DesktopSnapshot) {
     try {
         const encoded = encode(snapshot);
         localStorage.setItem(STORAGE_KEY, encoded);
-    } catch {}
+    } catch {
+        /* empty */
+    }
 }
 
 function migrateSnapshot(raw: any): DesktopSnapshot {

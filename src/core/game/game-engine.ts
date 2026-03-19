@@ -1,7 +1,6 @@
 import { ChatEvent } from "@/src/core/apps/chatData";
+import { dispatchChatEvent } from "@/src/hooks/useChatDispatcher";
 import { useDesktopStore } from "@/src/store/desktop-store";
-
-export type GameStage = "intro" | "puzzle1" | "puzzle2" | "ending";
 
 export type GameEventContext = {
     dispatchChat: (event: ChatEvent) => void;
@@ -19,20 +18,26 @@ export class GameEngine {
         this.steps.set(step.id, step);
     }
 
-    trigger(id: string, ctx: GameEventContext) {
+    trigger(id: string) {
         const step = this.steps.get(id);
         if (!step) return;
 
-        step.run(ctx);
+        step.run(this.createContext());
     }
 
-    triggerCurrent(ctx: GameEventContext) {
+    triggerCurrent() {
         const stage = useDesktopStore.getState().progress.stage;
 
         const step = this.steps.get(stage);
         if (!step) return;
 
-        step.run(ctx);
+        step.run(this.createContext());
+    }
+
+    private createContext(): GameEventContext {
+        return {
+            dispatchChat: dispatchChatEvent,
+        };
     }
 }
 

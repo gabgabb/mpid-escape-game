@@ -1,4 +1,4 @@
-const KEY = "macos-web-desktop:desktop-icons-v1";
+const KEY = "mpid-web-desktop:desktop-icons-v1";
 
 export function loadDesktopIconOrder(): string[] | null {
     try {

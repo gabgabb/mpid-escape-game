@@ -1,4 +1,5 @@
 import { ChatHeader } from "@/src/components/apps/SlackApp/components/ChatHeader";
+import { COCredentialsModal } from "@/src/components/apps/SlackApp/components/COCredentialsModal";
 import { InputSlack } from "@/src/components/apps/SlackApp/components/InputSlack";
 import { MessageList } from "@/src/components/apps/SlackApp/components/MessageList";
 import { Sidebar } from "@/src/components/apps/SlackApp/components/Sidebar";
@@ -10,6 +11,8 @@ export function SlackApp() {
         activeConversation,
         activeConversationId,
         selectConversation,
+        authConversation,
+        setAuthConversation,
     } = useActiveConversation();
 
     return (
@@ -28,6 +31,12 @@ export function SlackApp() {
                 <MessageList conversation={activeConversation} />
                 <InputSlack activeConversation={activeConversation} />
             </main>
+            <COCredentialsModal
+                open={!!authConversation}
+                conversationId={authConversation}
+                selectConversation={selectConversation}
+                onCloseAction={() => setAuthConversation(null)}
+            />
         </div>
     );
 }

@@ -4,7 +4,7 @@ import {
 } from "@/src/store/desktop-icons-persist";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const KEY = "macos-web-desktop:desktop-icons-v1";
+const KEY = "mpid-web-desktop:desktop-icons-v1";
 
 function mockLocalStorage() {
     let store: Record<string, string> = {};
