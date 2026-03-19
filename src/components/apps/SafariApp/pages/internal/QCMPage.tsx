@@ -1,6 +1,7 @@
 import { QUESTIONS } from "@/src/core/game/qcmQuestions";
+import { useDesktopStore } from "@/src/store/desktop-store";
 import clsx from "clsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function QCMPage() {
     const [step, setStep] = useState<number>(0);
@@ -8,9 +9,21 @@ export function QCMPage() {
     const [selected, setSelected] = useState<number | null>(null);
     const [finished, setFinished] = useState<boolean>(false);
     const [showAnswer, setShowAnswer] = useState<boolean>(false);
+    const scoreFromStore = useDesktopStore((s) => s.progress.qcmScore);
+    const isFinished = useDesktopStore((s) => s.progress.flags["qcm-finished"]);
+    const setGameFlag = useDesktopStore((s) => s.setGameFlag);
+    const setQcmScore = useDesktopStore((s) => s.setQcmScore);
+
     const progress = ((step + (showAnswer ? 1 : 0)) / QUESTIONS.length) * 100;
 
     const current = QUESTIONS[step];
+
+    useEffect(() => {
+        if (isFinished) {
+            setScore(scoreFromStore);
+            setFinished(true);
+        }
+    }, [isFinished, scoreFromStore]);
 
     function validate() {
         if (selected === null) return;
@@ -32,21 +45,23 @@ export function QCMPage() {
             setStep(step + 1);
         } else {
             setFinished(true);
+            setGameFlag("qcm-finished");
+            setQcmScore(score);
         }
     }
 
     function getResult() {
-        if (score < 4) {
+        if (score < 3) {
             return {
                 text: "Environmental impact poorly assessed. Scientific responsibility remains questionable.",
                 color: "text-red-400",
             };
         }
 
-        if (score < 7) {
+        if (score < 6) {
             return {
                 text: "Partial awareness detected. Further improvements required.",
-                color: "text-yellow-400",
+                color: "text-yellow-500 [data-theme='dark']:text-yellow-400",
             };
         }
 
@@ -56,12 +71,12 @@ export function QCMPage() {
         };
     }
 
-    if (finished) {
+    if (finished || isFinished) {
         const result = getResult();
 
         return (
-            <div className="bg-background flex h-full flex-col items-center gap-6 overflow-y-auto pt-5 pt-10 pb-10 font-mono">
-                <h2 className="text-lg text-green-300">
+            <div className="bg-background flex h-full flex-col items-center gap-6 overflow-y-auto pt-5 pb-10 font-mono">
+                <h2 className="text-lg font-semibold text-green-400 [data-theme='dark']:text-green-300">
                     Impact Assessment Result
                 </h2>
 
@@ -69,8 +84,8 @@ export function QCMPage() {
                     {result.text}
                 </p>
 
-                <p className="text-sm text-(--text-secondary)">
-                    Score: {score}
+                <p className="text-sm font-bold text-(--text-secondary)">
+                    Score: {score} / {QUESTIONS.length}
                 </p>
                 <div className="flex flex-col gap-2.5 text-justify">
                     <p className="max-w-lg text-sm text-(--text-secondary)">
@@ -95,7 +110,7 @@ export function QCMPage() {
                         only scientific. It is also environmental.
                     </p>
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2 text-(--text-secondary)">
                     Sources :
                     <ul className="flex flex-col items-center gap-2 text-sm text-(--text-secondary)">
                         <li>
@@ -133,7 +148,7 @@ export function QCMPage() {
                 />
             </div>
             <div className="flex w-full flex-col items-center gap-8 overflow-y-auto pb-10">
-                <h2 className="mt-10 text-lg text-green-300">
+                <h2 className="mt-10 text-lg font-semibold text-green-400 [data-theme='dark']:text-green-300">
                     Environmental Impact Assessment
                 </h2>
 
@@ -151,23 +166,23 @@ export function QCMPage() {
                                 key={i}
                                 onClick={() => !showAnswer && setSelected(i)}
                                 className={clsx(
-                                    "h-16 w-80 rounded-lg border px-4 py-2 text-left transition",
+                                    "h-16 w-80 rounded-lg border px-4 py-2 text-left shadow transition-all",
 
                                     !showAnswer &&
-                                        "border-(--border-soft) hover:border-green-400/40",
+                                        "border-(--border-control) hover:border-green-400/40",
 
                                     !showAnswer &&
                                         isSelected &&
-                                        "border-green-400 bg-green-500/10",
+                                        "border-green-400 bg-green-400/30",
 
                                     showAnswer &&
                                         isCorrect &&
-                                        "border-green-400 bg-green-500/20 text-green-300",
+                                        "border-green-400 bg-green-400/30 text-green-500",
 
                                     showAnswer &&
                                         isSelected &&
                                         !isCorrect &&
-                                        "border-red-400 bg-red-500/20 text-red-300",
+                                        "border-red-400 bg-red-500/30 text-red-500",
 
                                     showAnswer &&
                                         !isSelected &&
@@ -181,12 +196,12 @@ export function QCMPage() {
                     })}
                 </div>
                 {showAnswer && (
-                    <div className="max-w-xl space-y-2 text-center text-sm">
+                    <div className="max-w-xl space-y-2 text-center text-lg">
                         <p
                             className={clsx(
                                 selected === current.correct
-                                    ? "text-green-400"
-                                    : "text-red-400",
+                                    ? "text-green-500"
+                                    : "text-red-500",
                             )}
                         >
                             {selected === current.correct
@@ -198,7 +213,7 @@ export function QCMPage() {
 
                 <button
                     onClick={validate}
-                    className="rounded-lg border border-green-400/40 px-8 py-4 text-green-300 hover:bg-green-500/10"
+                    className="rounded-lg border border-green-700 bg-green-600 px-8 py-4 font-medium text-white shadow-md transition hover:bg-green-600 dark:border-green-400 dark:bg-green-500 dark:text-white dark:shadow-[0_0_20px_rgba(34,197,94,0.2)]"
                 >
                     {showAnswer ? "Continue" : "Validate"}
                 </button>

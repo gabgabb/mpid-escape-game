@@ -90,7 +90,7 @@ export function COCredentialsModal({
                             <button
                                 type="button"
                                 onClick={onCloseAction}
-                                className="flex-1 rounded-md bg-(--button-secondary-bg) py-2"
+                                className="flex-1 rounded-md bg-red-500 py-2 text-white hover:bg-red-600"
                             >
                                 Cancel
                             </button>
@@ -98,10 +98,10 @@ export function COCredentialsModal({
                             <button
                                 type="submit"
                                 disabled={!id || !password}
-                                className={`flex-1 rounded-md bg-blue-500 py-2 text-white ${
+                                className={`flex-1 rounded-md bg-blue-500 py-2 text-white transition-colors ${
                                     id && password
                                         ? "hover:bg-blue-600"
-                                        : "cursor-not-allowed opacity-50"
+                                        : "cursor-not-allowed! opacity-50"
                                 }`}
                             >
                                 Authenticate
@@ -121,7 +121,7 @@ export function COCredentialsModal({
                         </p>
 
                         <div className="bg-background rounded-md p-3 text-sm">
-                            <p className="mb-2 font-semibold">
+                            <p className="mb-2 font-semibold text-(--text-secondary)">
                                 Channel unlocked:
                             </p>
 

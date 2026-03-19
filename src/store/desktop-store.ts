@@ -61,6 +61,7 @@ const DEFAULT_STATE: DesktopSnapshot = {
         flags: {} as Record<string, boolean>,
         currentStepIndex: 0,
         currentStepStartedAt: 0,
+        qcmScore: 0,
     },
     labFolderAuth: false,
     isPIAuthenticated: false,
@@ -125,6 +126,7 @@ export type DesktopState = DesktopSnapshot & {
     setGameFlag: (flag: string) => void;
     setCurrentStepIndex: (i: number) => void;
     setCurrentStepStartedAt: (t: number) => void;
+    setQcmScore: (score: number) => void;
 
     setSafariHistory: (history: SafariLocation[], index: number) => void;
 
@@ -454,6 +456,15 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
             },
         }));
         persistDesktop(get);
+    },
+
+    setQcmScore: (score: number) => {
+        set((s) => ({
+            progress: {
+                ...s.progress,
+                qcmScore: score,
+            },
+        }));
     },
 
     loginLabFolder: () => {

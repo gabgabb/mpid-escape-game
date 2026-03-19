@@ -184,40 +184,40 @@ export function SettingsApp() {
                     className="mt-8 flex flex-col gap-4 border-t border-(--border-control) pt-4"
                 >
                     <div className="text-base font-semibold">
-                        About the webOS
+                        About the escape game
                     </div>
 
                     <div className="flex items-start">
                         <div className="max-w-4/5 space-y-2 text-justify text-base text-(--text-primary)/80">
                             <p>
-                                This webOS is a personal project inspired by
-                                modern operating systems, built with Next.js and
-                                TypeScript. It features a customizable desktop,
-                                dynamic wallpapers, and a variety of
-                                applications to enhance your productivity and
-                                creativity.
+                                This escape game is a custom interactive
+                                experience designed as part of a scientific
+                                escape game for a retreat at the Max Planck
+                                Institute. Inspired by modern operating systems,
+                                it simulates a fictional digital environment
+                                where participants must navigate through
+                                applications, uncover hidden information, and
+                                reconstruct fragmented decisions.
                             </p>
 
                             <p>
-                                Designed and developed by{" "}
+                                A project developed by{" "}
                                 <a
-                                    href={
-                                        "https://www.linkedin.com/in/gabriel-filiot-475277209/"
-                                    }
+                                    href="https://www.linkedin.com/in/gabriel-filiot-475277209/"
                                     target="_blank"
-                                    className="inline-block text-blue-400 hover:underline"
+                                    className="inline-block text-blue-600 hover:underline dark:text-blue-300"
                                 >
                                     Gabriel Filiot
                                 </a>
-                                .
+                                , based on an original idea of
+                                <a
+                                    href="https://www.linkedin.com/in/julie-warin-59a371172/"
+                                    target="_blank"
+                                    className="inline-block text-blue-600 hover:underline dark:text-blue-300"
+                                >
+                                    Julie Warin
+                                </a>
                             </p>
-                            <a
-                                href="https://github.com/gabgabb/macos-web-desktop"
-                                target="_blank"
-                                className="inline-block text-blue-400 hover:underline"
-                            >
-                                View source on GitHub
-                            </a>
                         </div>
                     </div>
                 </section>
