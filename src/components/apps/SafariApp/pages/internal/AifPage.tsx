@@ -46,13 +46,13 @@ export function AifPage({ safari }: { safari: SafariController }) {
     }, [charIndex, done, lineIndex]);
 
     return (
-        <div className="bg-background flex h-full flex-col overflow-y-auto pb-10 text-(--text-primary)">
+        <div className="bg-background flex h-full flex-col overflow-y-auto pb-10">
             <div className="mt-20 flex flex-col items-center justify-center gap-14 px-6 font-mono">
-                <h1 className="text-lg tracking-widest text-yellow-400">
+                <h1 className="text-lg tracking-widest text-yellow-500 [data-theme='dark']:text-yellow-400">
                     SECONDARY IMPACT ANALYSIS REQUIRED
                 </h1>
 
-                <div className="w-full max-w-100 space-y-2 text-left text-sm text-green-300 drop-shadow-[0_0_6px_rgba(34,197,94,0.5)]">
+                <div className="w-full max-w-100 space-y-2 text-left text-sm text-green-700 drop-shadow-[0_0_2px_rgba(34,197,94,0.3)] [data-theme='dark']:text-green-300 [data-theme='dark']:drop-shadow-[0_0_6px_rgba(34,197,94,0.5)]">
                     {lines.map((line, i) => (
                         <p key={i}>{line}</p>
                     ))}
@@ -67,7 +67,7 @@ export function AifPage({ safari }: { safari: SafariController }) {
 
                 {done && (
                     <button
-                        className="rounded-xl border border-green-400/40 bg-green-500/10 px-6 py-3 text-green-300 transition-all hover:scale-105 hover:bg-green-500/15"
+                        className="flex items-center gap-2 rounded-xl border border-green-700 bg-green-600 px-6 py-3 font-medium text-white shadow-md transition-all hover:scale-105 hover:bg-green-700 hover:shadow-lg [data-theme='dark']:border-green-400 [data-theme='dark']:bg-green-500 [data-theme='dark']:text-white [data-theme='dark']:shadow-[0_0_20px_rgba(34,197,94,0.2)]"
                         onClick={() => {
                             setLoading(true);
                             setLoadingText("LOADING...");
@@ -80,12 +80,10 @@ export function AifPage({ safari }: { safari: SafariController }) {
                             }, 5000);
                         }}
                     >
-                        <span className="ml-2 flex items-center gap-2 text-green-300">
-                            {loading && (
-                                <div className="size-5 animate-spin rounded-full border-2 border-green-400 border-t-transparent" />
-                            )}
-                            {loadingText}
-                        </span>
+                        {loading && (
+                            <div className="size-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        )}
+                        {loadingText}
                     </button>
                 )}
             </div>

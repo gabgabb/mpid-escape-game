@@ -88,6 +88,7 @@ export function Desktop() {
                 className="h-fit"
                 style={{ top: "60px" }}
                 autoClose={10000}
+                toastClassName="transition-all"
                 transition={Slide}
                 hideProgressBar
                 pauseOnHover={false}

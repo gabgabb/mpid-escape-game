@@ -90,7 +90,7 @@ export function IdrPage({ safari }: { safari: SafariController }) {
 
         if (ok) {
             toast.success("Congratulations, you validated the sequence!", {
-                autoClose: 2000,
+                autoClose: 4000,
                 containerId: "safari",
             });
 
@@ -146,9 +146,7 @@ export function IdrPage({ safari }: { safari: SafariController }) {
                                     setHoveredSlot(null);
                                 }}
                                 className={clsx(
-                                    "relative flex h-24 w-24 items-center justify-center rounded-xl border transition-all duration-200",
-                                    "bg-(--window) backdrop-blur-md",
-                                    "border-(--border-soft)",
+                                    "relative flex h-24 w-24 items-center justify-center rounded-xl border border-(--border-control) bg-(--window) shadow-lg backdrop-blur-md transition-all duration-200",
                                     hoveredSlot === i &&
                                         "scale-105 border-blue-400 bg-blue-500/10",
                                     !slot && hoveredSlot !== i && "opacity-70",
@@ -240,8 +238,8 @@ export function IdrPage({ safari }: { safari: SafariController }) {
                                     setHoveredSlot(null);
                                 }}
                                 className={clsx(
-                                    "rounded-xl border p-2 backdrop-blur-md transition-all duration-200 select-none",
-                                    "border-(--border-soft) bg-(--window)",
+                                    "rounded-xl border p-2 shadow-lg backdrop-blur-md transition-all duration-200 select-none",
+                                    "border-(--border-control) bg-(--window)",
 
                                     isUsed &&
                                         draggedId !== animal.id &&
@@ -321,9 +319,9 @@ export function IdrPage({ safari }: { safari: SafariController }) {
                                     });
                                 }, 6000);
                             }}
-                            className="rounded-xl border border-green-400/40 bg-green-500/10 px-6 py-3 text-green-300 shadow-[0_0_20px_rgba(34,197,94,0.2)] transition hover:scale-105"
+                            className="rounded-xl border border-green-700 bg-green-600 px-6 py-3 font-medium text-white shadow-md transition-all hover:scale-105 hover:bg-green-600 [data-theme='dark']:border-green-400 [data-theme='dark']:bg-green-500 [data-theme='dark']:text-white [data-theme='dark']:shadow-[0_0_20px_rgba(34,197,94,0.2)]"
                         >
-                            Decision logged
+                            Confirm decision trace
                         </button>
                     )}
 

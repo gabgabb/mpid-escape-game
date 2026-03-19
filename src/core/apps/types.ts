@@ -78,6 +78,7 @@ export type DesktopSnapshot = {
         flags: Record<string, boolean>;
         currentStepIndex: number;
         currentStepStartedAt: number;
+        qcmScore: number;
     };
     labFolderAuth: boolean;
     isPIAuthenticated: boolean;
