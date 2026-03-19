@@ -15,6 +15,7 @@ export function persistDesktop(get: () => DesktopState) {
         slack,
         activeFile,
         labFolderAuth,
+        isPIAuthenticated,
         safariHistory,
         safariIndex,
     } = get();
@@ -32,6 +33,7 @@ export function persistDesktop(get: () => DesktopState) {
         slack,
         activeFile,
         labFolderAuth,
+        isPIAuthenticated,
         safariHistory,
         safariIndex,
     });

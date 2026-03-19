@@ -4,6 +4,7 @@ import {
     USER_COLORS,
     USERS,
 } from "@/src/core/apps/chatData";
+import { useDesktopStore } from "@/src/store/desktop-store";
 import clsx from "clsx";
 import Image from "next/image";
 
@@ -95,8 +96,42 @@ export function TypingRow({
     );
 }
 
-export function renderWithMentions(text: string) {
-    return text.split(/(@\w+)/g).map((part, i) => {
+export function renderMessageContent(text: string) {
+    const { openApp, setSafariHistory } = useDesktopStore.getState();
+
+    const regex = /(https?:\/\/[^\s]+)|(@\w+)/g;
+
+    return text.split(regex).map((part, i) => {
+        if (!part) return null;
+
+        // 🔗 lien
+        if (part.startsWith("http")) {
+            return (
+                <span
+                    key={i}
+                    onClick={(e) => {
+                        e.stopPropagation();
+
+                        openApp("safari");
+
+                        setSafariHistory(
+                            [
+                                {
+                                    kind: "page",
+                                    url: part,
+                                },
+                            ],
+                            0,
+                        );
+                    }}
+                    className="cursor-pointer text-blue-400 underline hover:text-blue-300"
+                >
+                    {part}
+                </span>
+            );
+        }
+
+        // 👤 mention
         if (part.startsWith("@")) {
             return (
                 <span
@@ -107,6 +142,7 @@ export function renderWithMentions(text: string) {
                 </span>
             );
         }
+
         return <span key={i}>{part}</span>;
     });
 }

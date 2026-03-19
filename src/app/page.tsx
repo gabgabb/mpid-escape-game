@@ -8,9 +8,9 @@ import { useSessionGuard } from "@/src/hooks/useSessionGuard";
 import { ThemeProvider } from "next-themes";
 
 export default function Home() {
-    const hydrated = useSessionGuard("unlocked");
+    const { ready } = useSessionGuard("unlocked");
 
-    if (!hydrated) return null;
+    if (!ready) return null;
 
     return (
         <ThemeProvider

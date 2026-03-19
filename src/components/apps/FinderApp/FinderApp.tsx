@@ -3,7 +3,6 @@
 import { GridView } from "@/src/components/apps/FinderApp/GridView";
 import { ListView } from "@/src/components/apps/FinderApp/ListView";
 import { FS } from "@/src/core/fs/fs.service";
-import type { FsNode } from "@/src/core/fs/types";
 import { useDesktopStore } from "@/src/store/desktop-store";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -19,7 +18,6 @@ import {
     ListIcon,
     SearchIcon,
 } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const SIDEBAR_PATHS = {
@@ -32,86 +30,6 @@ const SIDEBAR_PATHS = {
 } as const;
 
 type SidebarKey = keyof typeof SIDEBAR_PATHS;
-
-export function iconFor(node: FsNode, name: string) {
-    if (node.type === "dir")
-        return (
-            <Image
-                src={"/icones/folder.webp"}
-                alt={"Folder"}
-                width={60}
-                height={60}
-                priority
-            />
-        );
-
-    if (name.endsWith(".png"))
-        return (
-            <Image
-                src="/icones/image.webp"
-                alt="Image"
-                width={60}
-                height={60}
-                priority
-            />
-        );
-    if (name.endsWith(".pdf"))
-        return (
-            <Image
-                src="/icones/pdf.webp"
-                alt="PDF"
-                width={60}
-                height={60}
-                priority
-            />
-        );
-    if (name.endsWith(".txt"))
-        return (
-            <Image
-                src="/icones/page.webp"
-                alt="Text"
-                width={60}
-                height={60}
-                priority
-            />
-        );
-    if (name.endsWith(".zip"))
-        return (
-            <Image
-                src={"/icones/zip.webp"}
-                alt={"Zip"}
-                width={60}
-                height={60}
-                priority
-            />
-        );
-
-    if (node.type === "app") {
-        if (typeof node.icon === "string") {
-            return (
-                <Image
-                    src={node.icon}
-                    alt={node.id}
-                    width={40}
-                    height={40}
-                    priority
-                />
-            );
-        } else {
-            return node.icon;
-        }
-    }
-
-    return (
-        <Image
-            src="/icones/page.webp"
-            alt="File"
-            width={60}
-            height={60}
-            priority
-        />
-    );
-}
 
 export function FinderApp() {
     const cwd = useDesktopStore((s) => s.cwd);
@@ -130,19 +48,6 @@ export function FinderApp() {
     const [viewMode, setViewMode] = useState<ViewMode>("grid");
 
     const node = FS.getNode(cwd);
-
-    if (!node || node.type !== "dir") {
-        return <div className="p-4 text-white/70">Directory not found</div>;
-    }
-
-    const filteredEntries =
-        query === ""
-            ? Object.entries(node.children).map(([name, node]) => ({
-                  name,
-                  node,
-                  path: [...cwd, name],
-              }))
-            : FS.search(query);
 
     function navigate(next: string[]) {
         isHistoryNavigation.current = false;
@@ -206,7 +111,32 @@ export function FinderApp() {
         setHistory((h) => [...h.slice(0, historyIndex + 1), cwd]);
         setHistoryIndex((i) => i + 1);
         prevCwdRef.current = cwd;
+    }, [cwd, historyIndex]);
+
+    useEffect(() => {
+        const path = cwd.join("/");
+
+        if (path.includes("Aurora_dataset")) {
+            const state = useDesktopStore.getState();
+
+            if (!state.progress.flags["datasetOpened"]) {
+                state.setGameFlag("datasetOpened");
+            }
+        }
     }, [cwd]);
+
+    if (!node || node.type !== "dir") {
+        return <div className="p-4 text-white/70">Directory not found</div>;
+    }
+
+    const filteredEntries =
+        query === ""
+            ? Object.entries(node.children).map(([name, node]) => ({
+                  name,
+                  node,
+                  path: [...cwd, name],
+              }))
+            : FS.search(query);
 
     return (
         <div className="flex h-full w-full bg-(--sidebar)">

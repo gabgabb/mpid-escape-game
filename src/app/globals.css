@@ -42,7 +42,7 @@ button, [role="button"] {
 }
 
 ::-ms-reveal {
-    background: var(--background);
+    filter: invert(0%);
 }
 
 html, body {
@@ -215,4 +215,11 @@ html.theme-switching {
     color: var(--text-primary);
 }
 
-
+@keyframes progress {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0%);
+    }
+}

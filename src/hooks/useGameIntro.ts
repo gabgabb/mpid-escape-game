@@ -2,7 +2,7 @@ import { gameEngine } from "@/src/core/game/game-engine";
 import "@/src/core/game/register-steps";
 import { useEffect, useRef } from "react";
 
-export function useGameEngine(dispatchChat: any) {
+export function useGameIntro() {
     const started = useRef(false);
 
     useEffect(() => {
@@ -10,8 +10,6 @@ export function useGameEngine(dispatchChat: any) {
 
         started.current = true;
 
-        gameEngine.trigger("intro", {
-            dispatchChat,
-        });
-    }, [dispatchChat]);
+        gameEngine.trigger("intro");
+    }, []);
 }

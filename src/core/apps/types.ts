@@ -1,6 +1,5 @@
 import { SafariLocation } from "@/src/components/apps/SafariApp/safari.state";
 import { Conversation } from "@/src/core/apps/chatData";
-import { GameStage } from "@/src/core/game/game-engine";
 import { AccentKey } from "@/src/core/ui/ui-constants";
 import React from "react";
 
@@ -76,12 +75,12 @@ export type DesktopSnapshot = {
     };
     progress: {
         slackIntroPlayed: boolean;
-        clearanceLevel: number;
-        stage: GameStage;
         flags: Record<string, boolean>;
-        puzzlesSolved: string[];
+        currentStepIndex: number;
+        currentStepStartedAt: number;
     };
     labFolderAuth: boolean;
+    isPIAuthenticated: boolean;
     safariHistory: SafariLocation[];
     safariIndex: number;
     slack: {
@@ -90,6 +89,7 @@ export type DesktopSnapshot = {
             conversationId: string;
             authorId: string;
         } | null;
+        activeConversationId: string;
     };
     activeFile?: {
         name: string;

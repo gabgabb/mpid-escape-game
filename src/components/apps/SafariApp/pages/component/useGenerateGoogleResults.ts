@@ -1,7 +1,12 @@
 function getSpecificResults(query: string) {
     const q = query.toLowerCase();
 
-    if (q.includes("labfolder")) {
+    if (
+        q.includes("labfolder") ||
+        q.includes("notebook") ||
+        q.includes("lab") ||
+        q.includes("lab folder")
+    ) {
         return [
             {
                 title: "Labfolder Login – MPI-CBG",
@@ -12,34 +17,34 @@ function getSpecificResults(query: string) {
         ];
     }
 
-    if (q.includes("aurora")) {
-        return [
-            {
-                title: "Aurora Borealis – Wikipedia",
-                url: "https://en.wikipedia.org/wiki/Aurora",
-                description:
-                    "An aurora is a natural light display in Earth's sky.",
-                priority: 10,
-            },
-            {
-                title: "AURORA Internal Network",
-                url: "https://public.internal",
-                description: "Restricted scientific access portal.",
-                priority: 20,
-            },
-        ];
-    }
+    // if (q.includes("aurora")) {
+    //     return [
+    //         {
+    //             title: "Aurora Borealis – Wikipedia",
+    //             url: "https://en.wikipedia.org/wiki/Aurora",
+    //             description:
+    //                 "An aurora is a natural light display in Earth's sky.",
+    //             priority: 10,
+    //         },
+    //         {
+    //             title: "AURORA Internal Network",
+    //             url: "https://public.internal",
+    //             description: "Restricted scientific access portal.",
+    //             priority: 20,
+    //         },
+    //     ];
+    // }
 
-    if (q.includes("log")) {
-        return [
-            {
-                title: "Laboratory Log Archive",
-                url: "https://log01.internal",
-                description: "Internal experimental documentation.",
-                priority: 20,
-            },
-        ];
-    }
+    // if (q.includes("log")) {
+    //     return [
+    //         {
+    //             title: "Laboratory Log Archive",
+    //             url: "https://log01.internal",
+    //             description: "Internal experimental documentation.",
+    //             priority: 20,
+    //         },
+    //     ];
+    // }
 
     return [];
 }

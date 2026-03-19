@@ -1,4 +1,5 @@
 import { SafariLocation } from "@/src/components/apps/SafariApp/safari.state";
+import { markConversationAsRead } from "@/src/components/apps/SlackApp/logic/MessageFunctions";
 import { Conversation, CONVERSATIONS } from "@/src/core/apps/chatData";
 import { APP_REGISTRY } from "@/src/core/apps/registry";
 import {
@@ -10,7 +11,6 @@ import {
     WindowInstance,
 } from "@/src/core/apps/types";
 import { FS, restoreGameData } from "@/src/core/fs/fs.service";
-import { GameStage } from "@/src/core/game/game-engine";
 import { AccentColor } from "@/src/core/ui/ui-constants";
 import { bringToFront, updateWindow } from "@/src/helpers/desktop.helpers";
 import { loadSnapshot, saveSnapshot } from "@/src/store/persist";
@@ -58,17 +58,18 @@ const DEFAULT_STATE: DesktopSnapshot = {
     },
     progress: {
         slackIntroPlayed: false,
-        clearanceLevel: 0,
-        stage: "intro",
         flags: {} as Record<string, boolean>,
-        puzzlesSolved: [] as string[],
+        currentStepIndex: 0,
+        currentStepStartedAt: 0,
     },
     labFolderAuth: false,
+    isPIAuthenticated: false,
     safariHistory: [{ kind: "home" }],
     safariIndex: 0,
     slack: {
         conversations: CONVERSATIONS,
         typing: null,
+        activeConversationId: "general",
     },
 };
 
@@ -121,20 +122,21 @@ export type DesktopState = DesktopSnapshot & {
     togglePanel: (panel: "audio" | "wifi" | "appearance" | null) => void;
 
     markSlackIntroPlayed: () => void;
-    setGameStage: (stage: GameStage) => void;
     setGameFlag: (flag: string) => void;
-    solvePuzzle: (id: string) => void;
-    setClearanceLevel: (level: number) => void;
-    incrementClearance: () => void;
+    setCurrentStepIndex: (i: number) => void;
+    setCurrentStepStartedAt: (t: number) => void;
 
     setSafariHistory: (history: SafariLocation[], index: number) => void;
 
     loginLabFolder: () => void;
     logoutLabFolder: () => void;
+    setPIAuthenticated: () => void;
 
     setSlackConversations: (
         updater: (prev: Conversation[]) => Conversation[],
     ) => void;
+    setActiveConversation: (id: string) => void;
+    unlockConversation: (conversationId: string) => void;
 
     startTyping: (conversationId: string, authorId: string) => void;
     stopTyping: () => void;
@@ -177,6 +179,14 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
     openApp(appId) {
         const { windows, topZ } = get();
         const appDef = APP_REGISTRY[appId];
+
+        if (appId === "safari") {
+            const state = get();
+            if (!state.progress.flags["safariOpened"]) {
+                state.setGameFlag("safariOpened");
+                console.log("FLAG safariOpened SET");
+            }
+        }
 
         const existing = windows.find((w) => w.appId === appId);
         if (existing) {
@@ -252,6 +262,11 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
     },
 
     reset: async () => {
+        await fetch("/api/lock", {
+            method: "POST",
+            credentials: "same-origin",
+        });
+
         saveSnapshot(DEFAULT_STATE);
 
         set({
@@ -260,9 +275,6 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
             isLocked: true,
             cwd: FS.getCwd(),
         });
-
-        localStorage.clear();
-        sessionStorage.clear();
     },
 
     minimizeWindow(windowId) {
@@ -412,18 +424,6 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
         persistDesktop(get);
     },
 
-    setGameStage: (stage) => {
-        set(
-            (s): Partial<DesktopState> => ({
-                progress: {
-                    ...s.progress,
-                    stage,
-                },
-            }),
-        );
-        persistDesktop(get);
-    },
-
     setGameFlag: (flag) => {
         set((s) => ({
             progress: {
@@ -437,11 +437,20 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
         persistDesktop(get);
     },
 
-    solvePuzzle: (id) => {
+    setCurrentStepIndex: (i: number) => {
         set((s) => ({
             progress: {
                 ...s.progress,
-                puzzlesSolved: [...s.progress.puzzlesSolved, id],
+                currentStepIndex: i,
+            },
+        }));
+    },
+
+    setCurrentStepStartedAt: (t: number) => {
+        set((s) => ({
+            progress: {
+                ...s.progress,
+                currentStepStartedAt: t,
             },
         }));
         persistDesktop(get);
@@ -456,6 +465,17 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
         set({ labFolderAuth: false });
         persistDesktop(get);
     },
+
+    setPIAuthenticated: () =>
+        set((state) => ({
+            progress: {
+                ...state.progress,
+                flags: {
+                    ...state.progress.flags,
+                    piAuthenticated: true,
+                },
+            },
+        })),
 
     setSafariHistory: (history, index) => {
         set({
@@ -477,23 +497,30 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
         persistDesktop(get);
     },
 
-    setClearanceLevel: (level) => {
-        set((s) => ({
-            progress: {
-                ...s.progress,
-                clearanceLevel: level,
+    setActiveConversation: (id) => {
+        set((state) => ({
+            slack: {
+                ...state.slack!,
+                activeConversationId: id,
+                conversations: state.slack!.conversations.map((c) =>
+                    c.id === id ? markConversationAsRead(c) : c,
+                ),
             },
         }));
+
         persistDesktop(get);
     },
 
-    incrementClearance: () => {
-        set((s) => ({
-            progress: {
-                ...s.progress,
-                clearanceLevel: s.progress.clearanceLevel + 1,
+    unlockConversation: (conversationId: string) => {
+        set((state) => ({
+            slack: {
+                ...state.slack!,
+                conversations: state.slack!.conversations.map((c) =>
+                    c.id === conversationId ? { ...c, unlocked: true } : c,
+                ),
             },
         }));
+
         persistDesktop(get);
     },
 

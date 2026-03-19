@@ -18,6 +18,8 @@ export function SafariApp() {
                 theme="dark"
                 autoClose={3000}
                 className="h-10"
+                pauseOnHover={false}
+                pauseOnFocusLoss={false}
                 style={{ top: "100px" }}
             />
         </>

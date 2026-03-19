@@ -1,7 +1,7 @@
 import {
     getUserColor,
     ReactionToMessage,
-    renderWithMentions,
+    renderMessageContent,
 } from "@/src/components/apps/SlackApp/logic/MessageFunctions";
 import { Message, USERS } from "@/src/core/apps/chatData";
 import clsx from "clsx";
@@ -48,7 +48,7 @@ export function MessageRow({
                 )}
 
                 <p className="line-clamp-5 w-80 text-sm leading-relaxed">
-                    {renderWithMentions(msg.content)}
+                    {renderMessageContent(msg.content)}
                 </p>
 
                 {msg.reactions && msg.reactions.length > 0 && (

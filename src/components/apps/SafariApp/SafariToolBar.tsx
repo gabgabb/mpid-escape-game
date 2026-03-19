@@ -1,4 +1,3 @@
-import { ClearanceBadge } from "@/src/components/UI/ClearanceBadge";
 import { SafariController } from "@/src/core/apps/types";
 import { Home, MoveLeft, MoveRight, RotateCw } from "lucide-react";
 import { useState } from "react";
@@ -62,7 +61,7 @@ export function SafariToolbar({ safari }: { safari: SafariController }) {
                     }
                 }}
             />
-            <ClearanceBadge />
+            {/*<ClearanceBadge />*/}
         </div>
     );
 }

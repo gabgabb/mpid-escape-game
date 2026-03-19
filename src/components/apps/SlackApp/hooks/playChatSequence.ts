@@ -39,10 +39,15 @@ export async function playChatSequence({
                 authorId: step.authorId,
                 content: step.content,
                 date: new Date().toISOString().slice(0, 10),
-                timestamp: "now",
+                timestamp: getNowTime(),
             },
         });
 
         await delay(step.delay);
     }
+}
+
+function getNowTime() {
+    const now = new Date();
+    return now.toTimeString().slice(0, 5);
 }

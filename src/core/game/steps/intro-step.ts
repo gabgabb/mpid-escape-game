@@ -1,5 +1,6 @@
 import { playChatSequence } from "@/src/components/apps/SlackApp/hooks/playChatSequence";
 import { INTRO_SEQUENCE } from "@/src/core/apps/chatData";
+import { startHintSystem } from "@/src/core/game/hintManager";
 import { useDesktopStore } from "@/src/store/desktop-store";
 import { gameEngine } from "../game-engine";
 
@@ -23,6 +24,8 @@ gameEngine.register({
             });
 
             markSlackIntroPlayed();
+
+            startHintSystem(ctx);
         }, 8000);
     },
 });

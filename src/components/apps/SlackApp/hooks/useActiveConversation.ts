@@ -6,7 +6,17 @@ export function useActiveConversation() {
     const conversations = useDesktopStore((s) => s.slack?.conversations) ?? [];
     const setConversations = useDesktopStore((s) => s.setSlackConversations);
 
-    const [activeConversationId, setActiveConversationId] = useState("general");
+    const activeConversationId = useDesktopStore(
+        (s) => s.slack?.activeConversationId,
+    );
+
+    const setActiveConversation = useDesktopStore(
+        (s) => s.setActiveConversation,
+    );
+
+    const [authConversation, setAuthConversation] = useState<string | null>(
+        null,
+    );
 
     const activeConversationIdRef = useRef(activeConversationId);
 
@@ -15,17 +25,22 @@ export function useActiveConversation() {
         conversations[0];
 
     function selectConversation(id: string) {
-        setActiveConversationId(id);
+        const conversation = conversations.find((c) => c.id === id);
 
-        setConversations((prev) =>
-            prev.map((c) => (c.id === id ? markConversationAsRead(c) : c)),
-        );
+        if (!conversation) return;
+
+        if (!conversation.unlocked) {
+            setAuthConversation(id);
+            return;
+        }
+
+        setActiveConversation(id);
     }
 
     useEffect(() => {
         activeConversationIdRef.current = activeConversationId;
 
-        if (activeConversation.unreadCount > 0) {
+        if (activeConversation?.unreadCount > 0) {
             setConversations((prev) =>
                 prev.map((c) =>
                     c.id === activeConversation.id
@@ -34,12 +49,19 @@ export function useActiveConversation() {
                 ),
             );
         }
-    }, [activeConversationId]);
+    }, [
+        activeConversation?.id,
+        activeConversation?.unreadCount,
+        activeConversationId,
+        setConversations,
+    ]);
 
     return {
         conversations,
         activeConversation,
         activeConversationId,
         selectConversation,
+        authConversation,
+        setAuthConversation,
     };
 }

@@ -53,15 +53,16 @@ const root: FsNode = {
                         Desktop: {
                             type: "dir",
                             children: {
-                                "todo.txt": {
+                                "experiment_notes.txt": {
                                     type: "file",
-                                    content: "Buy milk",
+                                    content:
+                                        "Check endothelial-epithelial interaction assay tomorrow.",
                                 },
-                                "notes.txt": {
+
+                                "microscope_schedule.xlsx": {
                                     type: "file",
-                                    content: "Meeting at 10",
+                                    content: "",
                                 },
-                                "screenshot.png": { type: "file", content: "" },
                             },
                         },
                         Documents: {
@@ -75,42 +76,136 @@ const root: FsNode = {
                                     type: "file",
                                     content: "Dear recruiter...",
                                 },
-                                Projects: {
+                                scRNAseq: {
                                     type: "dir",
                                     children: {
-                                        "finder.md": {
+                                        "pancreas_dev_dataset.h5ad": {
                                             type: "file",
-                                            content: "# Finder App\nFake FS",
+                                            content: "",
                                         },
-                                        "terminal.md": {
+
+                                        "cluster_annotations.csv": {
                                             type: "file",
-                                            content: "# Terminal",
+                                            content: "cell_type,cluster_id",
                                         },
-                                        Web: {
-                                            type: "dir",
-                                            children: {
-                                                "index.html": {
-                                                    type: "file",
-                                                    content: "<html>cc</html>",
-                                                },
-                                                "style.css": {
-                                                    type: "file",
-                                                    content: "body {}",
-                                                },
-                                            },
+
+                                        "cell_metadata.tsv": {
+                                            type: "file",
+                                            content: "",
                                         },
                                     },
                                 },
-                                Invoices: {
+                                Microscopy: {
                                     type: "dir",
                                     children: {
-                                        "invoice-jan.pdf": {
+                                        "organoid_day14.tif": {
                                             type: "file",
                                             content: "",
                                         },
-                                        "invoice-feb.pdf": {
+
+                                        "endothelial_tracking.lif": {
                                             type: "file",
                                             content: "",
+                                        },
+
+                                        "confocal_stack_07.czi": {
+                                            type: "file",
+                                            content: "",
+                                        },
+                                    },
+                                },
+                                Publications: {
+                                    type: "dir",
+                                    children: {
+                                        "Iqbal et al. 2025_CellStemCell.pdf": {
+                                            type: "file",
+                                            content: "",
+                                        },
+
+                                        "Lee et al. 2025_NatCellBio.pdf": {
+                                            type: "file",
+                                            content: "",
+                                        },
+
+                                        "Gerri et al. 2020_Nature.pdf": {
+                                            type: "file",
+                                            content: "",
+                                        },
+                                    },
+                                },
+                                Grants: {
+                                    type: "dir",
+                                    children: {
+                                        "Guide for applicants_MSCA PF 2025.pdf":
+                                            {
+                                                type: "file",
+                                                content: "",
+                                            },
+
+                                        "information-for-applicants_he-erc-stg-cog_en.pdf":
+                                            {
+                                                type: "file",
+                                                content: "",
+                                            },
+
+                                        "Guidelines.pdf": {
+                                            type: "file",
+                                            content: "",
+                                        },
+                                        "LI Guidelines.pdf": {
+                                            type: "file",
+                                            content: "",
+                                        },
+                                    },
+                                },
+
+                                Analysis: {
+                                    type: "dir",
+                                    children: {
+                                        "scanpy_pipeline.py": {
+                                            type: "file",
+                                            content: `
+import scanpy as sc
+adata = sc.read_h5ad("pancreas_dev_dataset.h5ad")
+sc.pp.normalize_total(adata)
+sc.tl.umap(adata)
+`,
+                                        },
+
+                                        "wgcna_network.R": {
+                                            type: "file",
+                                            content: `
+library(WGCNA)
+# gene coexpression network
+`,
+                                        },
+
+                                        "regulon_analysis_SCENIC.ipynb": {
+                                            type: "file",
+                                            content: "",
+                                        },
+                                    },
+                                },
+
+                                Protocols: {
+                                    type: "dir",
+                                    children: {
+                                        "organoid_culture_protocol.md": {
+                                            type: "file",
+                                            content: `
+# Human pancreatic organoid culture
+
+1. Dissociate tissue
+2. Embed in Matrigel
+3. Culture in expansion medium
+`,
+                                        },
+
+                                        "single_cell_library_prep.md": {
+                                            type: "file",
+                                            content: `
+10x Genomics library preparation
+`,
                                         },
                                     },
                                 },
@@ -119,19 +214,32 @@ const root: FsNode = {
                         Downloads: {
                             type: "dir",
                             children: {
-                                "image.png": { type: "file", content: "" },
-                                "archive.zip": { type: "file", content: "" },
-                                "setup.dmg": { type: "file", content: "" },
+                                "dataset_backup.tar.gz": {
+                                    type: "file",
+                                    content: "",
+                                },
+
+                                "cell_atlas_reference.h5ad": {
+                                    type: "file",
+                                    content: "",
+                                },
                             },
                         },
                         Shared: {
                             type: "dir",
                             children: {
-                                "readme.txt": {
+                                "lab_meeting_notes.md": {
                                     type: "file",
-                                    content: "Shared folder",
+                                    content: `
+Next meeting: Thursday 10:00
+Topic: Pancreatic morphogenesis
+`,
                                 },
-                                "team.png": { type: "file", content: "" },
+
+                                "team_photo.png": {
+                                    type: "file",
+                                    content: "",
+                                },
                             },
                         },
                     },

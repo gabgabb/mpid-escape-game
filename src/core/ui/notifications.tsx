@@ -7,10 +7,11 @@ type Notification = {
     title: string;
     message: string;
     app?: string;
+    conversationId?: string;
 };
 
-export function notify({ title, message, app }: Notification) {
-    const openApp = useDesktopStore.getState().openApp;
+export function notify({ title, message, app, conversationId }: Notification) {
+    const { openApp, setActiveConversation } = useDesktopStore.getState();
 
     const icon = app ? APP_ICONS[app] : null;
 
@@ -33,13 +34,19 @@ export function notify({ title, message, app }: Notification) {
 
             <div className="flex flex-col leading-tight">
                 <span className="toast-title">{title}</span>
-                <span className="toast-message line-clamp-2">{message}</span>
+                <span className="toast-message line-clamp-2 h-fit">
+                    {message}
+                </span>
             </div>
         </div>,
         {
             containerId: "desktop",
             onClick: () => {
                 if (app) openApp(app as any);
+
+                if (conversationId) {
+                    setActiveConversation(conversationId);
+                }
             },
         },
     );

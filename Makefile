@@ -1,5 +1,5 @@
 # Variables
-APP_NAME = macos-web-desktop
+APP_NAME = mpid-web-desktop
 DEV_COMPOSE = compose.dev.yml
 PROD_COMPOSE = compose.yml
 

@@ -1,20 +1,25 @@
 "use client";
 
 import { SafariController } from "@/src/core/apps/types";
+import { authenticate } from "@/src/core/game/users";
 import { useDesktopStore } from "@/src/store/desktop-store";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export function LabFolderLoginPage({ safari }: { safari: SafariController }) {
-    const [user, setUser] = useState<string>("");
+    const [userId, setUserId] = useState<string>("");
     const [password, setPassword] = useState<string>("");
     const [error, setError] = useState<string>("");
 
     const loginLabfolder = useDesktopStore((s) => s.loginLabFolder);
     const labFolderAuth = useDesktopStore((s) => s.labFolderAuth);
+    const setGameFlag = useDesktopStore((s) => s.setGameFlag);
+    const gameFlag = useDesktopStore((s) => s.progress.flags);
 
     const login = () => {
-        if (user === "user" && password === "secret") {
+        const user = authenticate(userId, password);
+        if (user) {
             loginLabfolder();
+            setGameFlag("userAuthenticated");
 
             safari.push({
                 kind: "page",
@@ -34,12 +39,17 @@ export function LabFolderLoginPage({ safari }: { safari: SafariController }) {
         }
     }, [labFolderAuth, safari]);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = (e: React.SubmitEvent) => {
         e.preventDefault();
-        if (user && password) {
+        if (userId && password) {
             login();
         }
     };
+
+    useEffect(() => {
+        if (gameFlag.labFolderVisited) return;
+        setGameFlag("labFolderVisited");
+    }, [gameFlag.labFolderVisited, setGameFlag]);
 
     return (
         <div className="bg-background flex h-full items-center justify-center">
@@ -53,8 +63,8 @@ export function LabFolderLoginPage({ safari }: { safari: SafariController }) {
 
                 <input
                     placeholder="User ID"
-                    value={user}
-                    onChange={(e) => setUser(e.target.value)}
+                    value={userId}
+                    onChange={(e) => setUserId(e.target.value)}
                     className="bg-background mb-4 w-full rounded-md border border-(--border-control) px-3 py-2 text-(--text-primary) outline-none focus:ring-2 focus:ring-blue-500"
                 />
 
@@ -70,9 +80,9 @@ export function LabFolderLoginPage({ safari }: { safari: SafariController }) {
 
                 <button
                     type="submit"
-                    disabled={!user || !password}
+                    disabled={!userId || !password}
                     className={`w-full rounded-md bg-blue-500 py-2 text-white transition-colors ${
-                        user && password
+                        userId && password
                             ? "hover:bg-blue-600"
                             : "cursor-not-allowed opacity-50"
                     }`}

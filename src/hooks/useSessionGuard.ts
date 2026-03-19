@@ -30,5 +30,10 @@ export function useSessionGuard(mode: "locked" | "unlocked") {
         }
     }, [hydrated, isLocked, mode, router]);
 
-    return hydrated;
+    return {
+        ready:
+            hydrated &&
+            ((mode === "locked" && isLocked) ||
+                (mode === "unlocked" && !isLocked)),
+    };
 }

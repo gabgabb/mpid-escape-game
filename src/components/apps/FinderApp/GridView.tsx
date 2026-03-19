@@ -1,6 +1,6 @@
-import { iconFor } from "@/src/components/apps/FinderApp/FinderApp";
 import { openNode } from "@/src/core/fs/openNode";
 import { FinderEntry } from "@/src/core/fs/types";
+import { iconFor } from "@/src/helpers/iconFinder.helpers";
 
 export function GridView({
     entries,

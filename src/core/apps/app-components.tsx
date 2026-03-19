@@ -7,7 +7,7 @@ import { PreviewApp } from "@/src/components/apps/PreviewApp/PreviewApp";
 import { SafariApp } from "@/src/components/apps/SafariApp/SafariApp";
 import { SettingsApp } from "@/src/components/apps/SettingsApp/SettingsApp";
 import { SlackApp } from "@/src/components/apps/SlackApp/SlackApp";
-import { TerminalApp } from "@/src/components/apps/TerminalApp";
+import { TerminalApp } from "@/src/components/apps/Terminal/TerminalApp";
 import { AppId, AppProps } from "@/src/core/apps/types";
 import { ComponentType } from "react";
 

@@ -36,7 +36,16 @@ export const PreviewApp: FunctionComponent<AppProps> = ({ windowId }) => {
     const ext = activeFile.name.split(".").pop()?.toLowerCase();
     const isImage = ["png", "jpg", "jpeg", "webp"].includes(ext ?? "");
     const isPdf = ext === "pdf";
-    const isText = ["txt", "md", "dmg", "html", "css"].includes(ext ?? "");
+    const isText = [
+        "txt",
+        "md",
+        "dmg",
+        "html",
+        "css",
+        "xlsx",
+        "h5ad",
+        "csv",
+    ].includes(ext ?? "");
 
     if (isImage) {
         return (

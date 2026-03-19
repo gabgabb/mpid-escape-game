@@ -43,6 +43,14 @@ Findable
 Accessible
 Interoperable
 Reusable
+
+---- Internal note ----
+
+The remaining datasets are stored on the HPC cluster.
+
+Access is restricted.
+
+Only the IT specialist has the credentials required to connect to the HPC.
 `,
     },
 };
