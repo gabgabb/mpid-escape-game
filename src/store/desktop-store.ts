@@ -11,6 +11,7 @@ import {
     WindowInstance,
 } from "@/src/core/apps/types";
 import { FS, restoreGameData } from "@/src/core/fs/fs.service";
+import { audioManager } from "@/src/core/ui/audio-manager";
 import { AccentColor } from "@/src/core/ui/ui-constants";
 import { bringToFront, updateWindow } from "@/src/helpers/desktop.helpers";
 import { loadSnapshot, saveSnapshot } from "@/src/store/persist";
@@ -386,16 +387,27 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
     },
 
     setMasterVolume: (v) => {
-        set((s) => ({
-            audio: { ...s.audio, masterVolume: v },
-        }));
+        set((s) => {
+            audioManager.setMasterVolume(v);
+            return {
+                audio: { ...s.audio, masterVolume: v },
+            };
+        });
+
         persistDesktop(get);
     },
 
     toggleMute: () => {
-        set((s) => ({
-            audio: { ...s.audio, muted: !s.audio.muted },
-        }));
+        set((s) => {
+            const muted = !s.audio.muted;
+
+            audioManager.muteAll(muted);
+
+            return {
+                audio: { ...s.audio, muted },
+            };
+        });
+
         persistDesktop(get);
     },
 

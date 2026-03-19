@@ -1,4 +1,5 @@
 import { APP_ICONS } from "@/src/core/apps/icon-map";
+import { audioManager } from "@/src/core/ui/audio-manager";
 import { useDesktopStore } from "@/src/store/desktop-store";
 import Image from "next/image";
 import { toast } from "react-toastify";
@@ -14,6 +15,8 @@ export function notify({ title, message, app, conversationId }: Notification) {
     const { openApp, setActiveConversation } = useDesktopStore.getState();
 
     const icon = app ? APP_ICONS[app] : null;
+
+    audioManager.playSfx("/sounds/mac_os_breeze.mp3");
 
     toast(
         <div className="flex h-14 items-center justify-center gap-3">
