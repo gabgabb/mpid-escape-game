@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 
 export const APP_ICONS: Record<string, ReactNode> = {
     finder: "/icones/finder_v2.webp",
-    notes: "/icones/notes_v2.webp",
+    notes: "/icones/notes_v3.webp",
     settings: "/icones/settings_v3.webp",
     terminal: "/icones/terminal_v3.webp",
     safari: "/icones/safari_v2.webp",
