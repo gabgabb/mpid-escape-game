@@ -1,3 +1,4 @@
+import { audioManager } from "@/src/core/ui/audio-manager";
 import { useEffect, useRef } from "react";
 
 export function WallpaperLayer({
@@ -25,6 +26,21 @@ export function WallpaperLayer({
             }
         }
     }, [media]);
+
+    useEffect(() => {
+        if (!media?.src) return;
+
+        if (media.src.includes("outer-wilds.webp")) {
+            audioManager.playMusic("/sounds/outer-wilds.mp3");
+            audioManager.fadeMusic(0.6, 2000);
+        } else {
+            audioManager.fadeMusic(0, 1000);
+
+            setTimeout(() => {
+                audioManager.stopMusic();
+            }, 1000);
+        }
+    }, [media.src]);
 
     if (media.type === "video") {
         return (

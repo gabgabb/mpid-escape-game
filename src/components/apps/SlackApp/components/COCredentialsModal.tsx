@@ -55,7 +55,7 @@ export function COCredentialsModal({
     };
 
     return (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+        <div className="absolute inset-0 top-10 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
             <div className="w-95 rounded-xl border border-(--border-soft) bg-(--window) p-8 shadow-(--shadow-window)">
                 {!granted && (
                     <form onSubmit={handleSubmit}>
