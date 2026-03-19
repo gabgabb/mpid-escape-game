@@ -8,11 +8,12 @@ import { AudioPanel } from "@/src/components/Settings/AudioPanel";
 import { WifiPanel } from "@/src/components/Settings/WifiPanel";
 import { Dock } from "@/src/components/UI/Dock/Dock";
 import { MenuBar } from "@/src/components/UI/MenuBar";
+import { audioManager } from "@/src/core/ui/audio-manager";
 import { DOCK_RESERVED, MENU_BAR_HEIGHT } from "@/src/core/ui/ui-constants";
 import { useGameIntro } from "@/src/hooks/useGameIntro";
 import { useDesktopStore } from "@/src/store/desktop-store";
 import { AnimatePresence } from "framer-motion";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Slide, ToastContainer } from "react-toastify";
 
 export function Desktop() {
@@ -25,6 +26,7 @@ export function Desktop() {
     const activePanel = useDesktopStore((s) => s.ui.activePanel);
     const togglePanel = useDesktopStore((s) => s.togglePanel);
     const theme = useDesktopStore((s) => s.settings.theme);
+    const audio = useDesktopStore((s) => s.audio);
 
     const closeCtx = useCallback(() => {
         setCtx((s) => ({ ...s, open: false }));
@@ -35,6 +37,23 @@ export function Desktop() {
     const appearancePanelOpen = activePanel === "appearance";
 
     useGameIntro();
+
+    useEffect(() => {
+        const unlockAudio = async () => {
+            const ctx = new AudioContext();
+            await ctx.resume();
+
+            await audioManager.attachToContext(ctx);
+            audioManager.setMasterVolume(audio.masterVolume);
+            audioManager.muteAll(audio.muted);
+        };
+
+        window.addEventListener("click", unlockAudio, { once: true });
+
+        return () => {
+            window.removeEventListener("click", unlockAudio);
+        };
+    }, []);
 
     return (
         <main

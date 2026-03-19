@@ -169,6 +169,7 @@ html.theme-switching {
 .Toastify__toast-container {
     bottom: 24px;
     right: 24px;
+    z-index: 30;
 }
 
 /* Toast */
