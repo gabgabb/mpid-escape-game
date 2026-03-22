@@ -21,7 +21,7 @@ export class GameEngine {
         const step = this.steps.get(id);
         if (!step) return;
 
-        step.run(this.createContext());
+        step.run();
     }
 
     private createContext(): GameEventContext {

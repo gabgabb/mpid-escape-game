@@ -1,11 +1,7 @@
-import { ChatEvent } from "@/src/core/apps/chatData";
-import { getNowTime } from "@/src/helpers/getNowTime.helpers";
+import { simulateTyping } from "@/src/core/game/chat-engine";
 
 export async function playChatSequence({
     steps,
-    conversationId,
-    dispatch,
-    delay,
 }: {
     steps: {
         authorId: string;
@@ -13,37 +9,12 @@ export async function playChatSequence({
         typing: number;
         delay: number;
     }[];
-    conversationId: string;
-    dispatch: (event: ChatEvent) => void;
-    delay: (ms: number) => Promise<void>;
 }) {
     for (const step of steps) {
-        dispatch({
-            type: "typing:start",
-            conversationId,
-            authorId: step.authorId,
-        });
+        await simulateTyping(step.content, step.typing ?? 800);
 
-        await delay(step.typing);
-
-        dispatch({
-            type: "typing:stop",
-            conversationId,
-            authorId: step.authorId,
-        });
-
-        dispatch({
-            type: "message:add",
-            conversationId,
-            message: {
-                id: crypto.randomUUID(),
-                authorId: step.authorId,
-                content: step.content,
-                date: new Date().toISOString().slice(0, 10),
-                timestamp: getNowTime(),
-            },
-        });
-
-        await delay(step.delay);
+        if (step.delay) {
+            await new Promise((r) => setTimeout(r, step.delay));
+        }
     }
 }

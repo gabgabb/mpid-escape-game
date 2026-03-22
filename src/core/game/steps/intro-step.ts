@@ -12,15 +12,9 @@ gameEngine.register({
 
         if (progress.slackIntroPlayed) return;
 
-        const delay = (ms: number): Promise<void> =>
-            new Promise((resolve) => setTimeout(resolve, ms));
-
         setTimeout(() => {
             playChatSequence({
                 steps: INTRO_SEQUENCE,
-                conversationId: "dm-unknown",
-                dispatch: ctx.dispatchChat,
-                delay,
             });
 
             markSlackIntroPlayed();

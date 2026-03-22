@@ -6,19 +6,13 @@ import { gameEngine } from "../game-engine";
 gameEngine.register({
     id: "command-login",
 
-    run(ctx) {
+    run() {
         const state = useDesktopStore.getState();
         if (state.progress.flags["commandLineSent"]) return;
-
-        const delay = (ms: number): Promise<void> =>
-            new Promise((resolve) => setTimeout(resolve, ms));
 
         setTimeout(() => {
             playChatSequence({
                 steps: COMMAND_LINE,
-                conversationId: "dm-unknown",
-                dispatch: ctx.dispatchChat,
-                delay,
             });
 
             state.setGameFlag("commandLineSent");
