@@ -49,6 +49,8 @@ export type WindowInstance = {
 };
 
 export type Panel = "audio" | "wifi" | "appearance" | null;
+export const DECISION_CHOICES = ["Continue", "Terminate", "Redesign"] as const;
+export type DecisionChoice = (typeof DECISION_CHOICES)[number];
 
 export type DesktopSnapshot = {
     windows: WindowInstance[];
@@ -56,6 +58,7 @@ export type DesktopSnapshot = {
     topZ: number;
     notes: {
         content: string;
+        readOnly: boolean;
     };
     terminal: {
         lines: TerminalLine[];
@@ -74,6 +77,8 @@ export type DesktopSnapshot = {
         activePanel: Panel;
     };
     progress: {
+        startedAt: number | null;
+        finishedAt: number | null;
         slackIntroPlayed: boolean;
         flags: Record<string, boolean>;
         currentStepIndex: number;
@@ -91,6 +96,11 @@ export type DesktopSnapshot = {
             authorId: string;
         } | null;
         activeConversationId: string;
+        slackDecision: {
+            active: boolean;
+            choice: DecisionChoice | null;
+            attempts: number;
+        };
     };
     activeFile?: {
         name: string;

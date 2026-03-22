@@ -13,7 +13,7 @@ export function iconFor(node: FsNode, name: string) {
             />
         );
 
-    if (name.endsWith(".png"))
+    if (name.endsWith(".png") || name.endsWith(".webp"))
         return (
             <Image
                 src="/icones/image.webp"
@@ -42,6 +42,16 @@ export function iconFor(node: FsNode, name: string) {
                 height={60}
                 priority
             />
+        );
+
+    if (name.endsWith(".csv"))
+        return (
+            <Image src="/icones/csv.webp" alt="Csv" width={60} height={60} />
+        );
+
+    if (name.endsWith(".rtf"))
+        return (
+            <Image src="/icones/rtf.webp" alt="Rtf" width={60} height={60} />
         );
     if (name.endsWith(".zip"))
         return (

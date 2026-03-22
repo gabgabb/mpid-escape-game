@@ -4,6 +4,7 @@ import { Conversation, CONVERSATIONS } from "@/src/core/apps/chatData";
 import { APP_REGISTRY } from "@/src/core/apps/registry";
 import {
     AppId,
+    DecisionChoice,
     DesktopSnapshot,
     Panel,
     TerminalLine,
@@ -24,7 +25,7 @@ const DEFAULT_STATE: DesktopSnapshot = {
     windows: [],
     activeWindowId: null,
     topZ: 10,
-    notes: { content: "" },
+    notes: { content: "", readOnly: false },
     terminal: { lines: [] },
     settings: {
         theme: "system",
@@ -58,6 +59,8 @@ const DEFAULT_STATE: DesktopSnapshot = {
         activePanel: null,
     },
     progress: {
+        startedAt: null,
+        finishedAt: null,
         slackIntroPlayed: false,
         flags: {} as Record<string, boolean>,
         currentStepIndex: 0,
@@ -72,6 +75,11 @@ const DEFAULT_STATE: DesktopSnapshot = {
         conversations: CONVERSATIONS,
         typing: null,
         activeConversationId: "general",
+        slackDecision: {
+            active: false,
+            choice: null,
+            attempts: 0,
+        },
     },
 };
 
@@ -103,6 +111,7 @@ export type DesktopState = DesktopSnapshot & {
     refreshSession: () => Promise<void>;
 
     setNotes: (content: string) => void;
+    setReadOnlyNotes: (readonly: boolean) => void;
     setTerminal: (lines: TerminalLine[]) => void;
 
     refreshFs: () => void;
@@ -123,6 +132,8 @@ export type DesktopState = DesktopSnapshot & {
 
     togglePanel: (panel: "audio" | "wifi" | "appearance" | null) => void;
 
+    setStartedAt: (startedAt: number) => void;
+    setFinishedAt: (finishedAt: number) => void;
     markSlackIntroPlayed: () => void;
     setGameFlag: (flag: string) => void;
     setCurrentStepIndex: (i: number) => void;
@@ -140,6 +151,9 @@ export type DesktopState = DesktopSnapshot & {
     ) => void;
     setActiveConversation: (id: string) => void;
     unlockConversation: (conversationId: string) => void;
+    setDecisionMode: (active: boolean) => void;
+    setDecisionChoice: (choice: DecisionChoice) => void;
+    incrementAttempts: () => void;
 
     startTyping: (conversationId: string, authorId: string) => void;
     stopTyping: () => void;
@@ -187,7 +201,6 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
             const state = get();
             if (!state.progress.flags["safariOpened"]) {
                 state.setGameFlag("safariOpened");
-                console.log("FLAG safariOpened SET");
             }
         }
 
@@ -328,6 +341,16 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
         persistDesktop(get);
     },
 
+    setReadOnlyNotes: (readOnly: boolean) => {
+        set((state) => ({
+            notes: {
+                ...state.notes,
+                readOnly,
+            },
+        }));
+        persistDesktop(get);
+    },
+
     setTerminal(lines) {
         set({ terminal: { lines } });
         persistDesktop(get);
@@ -427,6 +450,26 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
                 activePanel: state.ui.activePanel === panel ? null : panel,
             },
         })),
+
+    setStartedAt: (startedAt) => {
+        set((s) => ({
+            progress: {
+                ...s.progress,
+                startedAt: startedAt,
+            },
+        }));
+        persistDesktop(get);
+    },
+
+    setFinishedAt: (finishedAt) => {
+        set((s) => ({
+            progress: {
+                ...s.progress,
+                finishedAt: finishedAt,
+            },
+        }));
+        persistDesktop(get);
+    },
 
     markSlackIntroPlayed: () => {
         set((state) => ({
@@ -544,6 +587,45 @@ export const useDesktopStore = create<DesktopState>((set, get) => ({
             },
         }));
 
+        persistDesktop(get);
+    },
+
+    setDecisionMode: (active: boolean) => {
+        set((state) => ({
+            slack: {
+                ...state.slack!,
+                slackDecision: {
+                    ...state.slack!.slackDecision,
+                    active: active,
+                },
+            },
+        }));
+        persistDesktop(get);
+    },
+
+    setDecisionChoice: (choice: DecisionChoice) => {
+        set((state) => ({
+            slack: {
+                ...state.slack!,
+                slackDecision: {
+                    ...state.slack!.slackDecision,
+                    choice: choice,
+                },
+            },
+        }));
+        persistDesktop(get);
+    },
+
+    incrementAttempts: () => {
+        set((state) => ({
+            slack: {
+                ...state.slack!,
+                slackDecision: {
+                    ...state.slack!.slackDecision,
+                    attempts: state.slack!.slackDecision.attempts + 1,
+                },
+            },
+        }));
         persistDesktop(get);
     },
 

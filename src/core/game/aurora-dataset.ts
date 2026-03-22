@@ -1,23 +1,29 @@
 import { FsNode } from "@/src/core/fs/types";
 
 export const auroraDataset: Record<string, FsNode> = {
-    raw_images: {
+    quantifications: {
         type: "dir",
         children: {
-            "cell_01.png": { type: "file", content: "" },
-            "cell_02.png": { type: "file", content: "" },
-            "cell_03.png": { type: "file", content: "" },
+            "cleaned.csv": { type: "file", content: "" },
+            "raw.csv": { type: "file", content: "" },
         },
     },
-
-    processed_images: {
+    draft: {
         type: "dir",
         children: {
-            "figure2.png": { type: "file", content: "" },
-            "figure2_duplicate.png": { type: "file", content: "" },
+            "Figure1_final_version1.pdf": { type: "file", content: "" },
+            "Figure1_final_version2.pdf": { type: "file", content: "" },
+            "Figure1_final_version2_corrected.pdf": {
+                type: "file",
+                content: "",
+            },
+            "Figure1_final_version2_corrected_corrected.pdf": {
+                type: "file",
+                content: "",
+            },
+            "IF_final_slide_for_meeting.pdf": { type: "file", content: "" },
         },
     },
-
     experiments: {
         type: "dir",
         children: {

@@ -94,12 +94,7 @@ function checkHints(state: any, ctx: GameEventContext) {
 
     playChatSequence({
         steps: step.sequence,
-        conversationId: "dm-unknown",
-        dispatch: ctx.dispatchChat,
-        delay: (ms) => new Promise((r) => setTimeout(r, ms)),
     });
 
     state.setGameFlag(step.hintFlag);
-    console.log("hint sent");
-    console.log(step.hintFlag);
 }

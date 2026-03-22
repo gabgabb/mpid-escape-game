@@ -1,0 +1,312 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs26 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 #etude resultats PBMC hdwgcna D5, D7 et D5_D7\
+\
+### D5\
+PBMC_TC_D5_hdwgcna <- readRDS("PBMC_TC_D5_cluster/hdWGCNA_PBMC_D5_clu.rds")\
+\
+df_d5 <- PBMC_TC_D5_hdwgcna@misc[["SCT"]][["wgcna_modules"]]\
+df_d5 <- df_d5[,1:2]\
+\
+df_d5_No <- subset(df_d5, subset = module %in% c("brown"))\
+df_d5_AM <- subset(df_d5, subset = module %in% c("green"))\
+#que d5\
+DoHeatmap(\
+  PBMC_TC_D5_hdwgcna,\
+  features = df_d5_No$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+#tous les clusters\
+DoHeatmap(\
+  PBMC_TC,\
+  features = df_d5_No$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+\
+DoHeatmap(\
+  PBMC_TC_D5_hdwgcna,\
+  features = df_d5_AM$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+#tous les clusters\
+DoHeatmap(\
+  PBMC_TC,\
+  features = df_d5_AM$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+###Veendiagram\
+df_4 <- PBMC_TC_4_wgcna@misc[["SCT"]][["wgcna_modules"]]\
+df_4 <- df_4[,1:2]\
+\
+df_4_No <- subset(df_4, subset = module %in% c("pink"))\
+\
+df_6 <- PBMC_TC_6_wgcna@misc[["SCT"]][["wgcna_modules"]]\
+df_6 <- df_6[,1:2]\
+\
+df_6_No <- subset(df_6, subset = module %in% c("green"))\
+\
+library(ggVennDiagram)\
+library(ggplot2)\
+\
+whole<-list(df_4_No  = df_4_No$gene_name , df_6_No  = df_6_No$gene_name, df_d5_No = df_d5_No$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+\
+d5 <-process_region_data(Venn(whole))\
+d5$item[[7]]\
+\
+library(readxl)\
+brown_single <- read_excel("W:/heatmap_comparaison_datasets/Modules WGCNA/brown_gene_list.xlsx",col_names = FALSE)\
+brown_single <- brown_single$`...1`\
+\
+whole<-list(brown_single  = brown_single, df_d5_No = df_d5_No$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+d5_b <-process_region_data(Venn(whole))\
+d5_b$item[[3]]\
+\
+### D7\
+PBMC_TC_D7_hdwgcna <- readRDS("PBMC_TC_D7_cluster/hdWGCNA_PBMC_TC_D7_cluster.rds")\
+\
+df_d7 <- PBMC_TC_D7_hdwgcna@misc[["SCT"]][["wgcna_modules"]]\
+df_d7 <- df_d7[,1:2]\
+\
+df_d7_No <- subset(df_d7, subset = module %in% c("turquoise"))\
+df_d7_end <- subset(df_d7, subset = module %in% c("blue"))\
+\
+#que d7\
+DoHeatmap(\
+  PBMC_TC_D7_hdwgcna,\
+  features = df_d7_No$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+DoHeatmap(\
+  PBMC_TC_D7_hdwgcna,\
+  features = df_d7_end$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+\
+DoHeatmap(\
+  PBMC_TC,\
+  features = df_d7_No$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+DoHeatmap(\
+  PBMC_TC,\
+  features = df_d7_end$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+whole<-list(df_4_No  = df_4_No$gene_name , df_6_No  = df_6_No$gene_name, df_d7_No = df_d7_No$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+\
+d7_no <-process_region_data(Venn(whole))\
+d7_no$item[[7]]\
+\
+whole<-list(brown_single  = brown_single, df_d7_No = df_d7_No$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+d7_b <-process_region_data(Venn(whole))\
+d7_b$item[[3]]\
+\
+\
+whole<-list(df_4_No  = df_4_No$gene_name , df_6_No  = df_6_No$gene_name, df_d7_end = df_d7_end$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+\
+d7_end <-process_region_data(Venn(whole))\
+d7_end$item[[7]]\
+\
+whole<-list(brown_single  = brown_single, df_d7_end = df_d7_end$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+d7_end_b <-process_region_data(Venn(whole))\
+d7_end_b$item[[3]]\
+\
+# sctransform\
+library(sctransform)\
+\
+# plotting and data science packages\
+library(tidyverse)\
+library(cowplot)\
+library(patchwork)\
+\
+# co-expression network analysis packages:\
+library(WGCNA)\
+library(hdWGCNA)\
+\
+# network analysis & visualization package:\
+library(igraph)\
+\
+# using the cowplot theme for ggplot\
+theme_set(theme_cowplot())\
+\
+# set random seed for reproducibility\
+set.seed(12345)\
+\
+#/SCRATCH-BIRD/users/guidoux-dhalluin-b/hdWGCNA/PBMC_TC_D7_clu/TOM/SCT_cells_TOM.rda\
+PBMC_TC_D7_hdwgcna@misc[["SCT"]][["wgcna_net"]]$TOMFiles <- "C:/Users/guidoux-dhalluin-b/Documents/hdWGCNA/PBMC_TC_D7_cluster/TOM/SCT_cells_TOM.rda"\
+\
+PBMC_TC_D7_hdwgcna <- RunModuleUMAP(\
+  PBMC_TC_D7_hdwgcna,\
+  n_hubs = 10, # number of hub genes to include for the UMAP embedding\
+  n_neighbors=15, # neighbors parameter for UMAP\
+  min_dist=0.1 # min distance between points in UMAP space\
+)\
+\
+# get the hub gene UMAP table from the seurat object\
+umap_df <- GetModuleUMAP(PBMC_TC_D7_hdwgcna)\
+\
+# plot with ggplot\
+ggplot(umap_df, aes(x=UMAP1, y=UMAP2)) +\
+  geom_point(\
+    color=umap_df$color, # color each point by WGCNA module\
+    size=umap_df$kME*2 # size of each point based on intramodular connectivity\
+  ) +\
+  umap_theme()\
+\
+\
+###D5 et D7\
+\
+PBMC_TC_D5_D7_hdwgcna <- readRDS("PBMC_TC_D5_D7_cluster/hdWGCNA_PBMC_TC_D5_D7_clus.rds")\
+\
+df_d5_d7 <- PBMC_TC_D5_D7_hdwgcna@misc[["SCT"]][["wgcna_modules"]]\
+df_d5_d7 <- df_d5_d7[,1:2]\
+\
+df_d5_d7_No <- subset(df_d5_d7, subset = module %in% c("yellow"))\
+df_d5_d7_AM <- subset(df_d5_d7, subset = module %in% c("green"))\
+\
+DoHeatmap(\
+  PBMC_TC_D5_D7_hdwgcna,\
+  features = df_d5_d7_No$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+#tous les clusters\
+DoHeatmap(\
+  PBMC_TC,\
+  features = df_d5_d7_No$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+DoHeatmap(\
+  PBMC_TC_D5_D7_hdwgcna,\
+  features = df_d5_d7_AM$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+#tous les clusters\
+DoHeatmap(\
+  PBMC_TC,\
+  features = df_d5_d7_AM$gene_name,\
+  group.by = "annotation",\
+  group.colors = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3"),\
+  label = FALSE\
+)\
+\
+\
+whole<-list(df_4_No  = df_4_No$gene_name , df_6_No  = df_6_No$gene_name, df_d7_end = df_d5_d7_No$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+\
+d5_d7_no <-process_region_data(Venn(whole))\
+d5_d7_no$item[[7]]\
+\
+whole<-list(brown_single  = brown_single, df_d5_d7_No = df_d5_d7_No$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+d5_d7_no_b <-process_region_data(Venn(whole))\
+d5_d7_no_b$item[[3]]\
+\
+\
+whole<-list(df_4_No  = df_4_No$gene_name , df_6_No  = df_6_No$gene_name, df_d5_d7_AM = df_d5_d7_AM$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+\
+d5_d7_am <-process_region_data(Venn(whole))\
+d5_d7_am$item[[7]]\
+\
+whole<-list(brown_single  = brown_single, df_d5_d7_AM = df_d5_d7_AM$gene_name)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+d5_d7_am_b <-process_region_data(Venn(whole))\
+d5_d7_am_b$item[[3]]\
+\
+\
+#### ajout sur endo 6\
+df_6_END_D3 <- subset(df_6, subset = module %in% c("magenta"))\
+df_6_END_D5_D7 <- subset(df_6, subset = module %in% c("salmon"))\
+\
+\
+library(readxl)\
+blue_single <- read_excel("U:/Bluwen/Modules WGCNA/blue_gene_list.xlsx",col_names = FALSE)\
+blue_single <- blue_single$`...1`\
+\
+\
+whole<-list(df_6_END_D3  = df_6_END_D3$gene_name , df_6_END_D5_D7  = df_6_END_D5_D7$gene_name, blue_single = blue_single)\
+\
+ggVennDiagram(whole, label_alpha = 0)+\
+  ggplot2::scale_fill_gradient(low="#37ddd8",high = "#e3e66f")\
+\
+\
+D_6_end <-process_region_data(Venn(whole))\
+D_6_end$item[[7]]\
+\
+}

@@ -26,10 +26,73 @@ type CalendarEvent = {
 };
 
 const EVENTS: Record<string, CalendarEvent[]> = {
-    "2025-01-15": [{ id: "1", title: "Meeting" }],
-    "2025-01-22": [{ id: "2", title: "Doctor" }],
-    "2025-02-03": [{ id: "3", title: "Birthday 🎉" }],
-    "2026-01-30": [{ id: "4", title: "Meeting" }],
+    "2026-01-02": [
+        {
+            id: "aurora-1",
+            title: "09:00 AURORA – Animal Ethics & Protocol Compliance Review 🐭📋",
+        },
+    ],
+
+    "2026-01-06": [
+        {
+            id: "aurora-2",
+            title: "14:00 AURORA Weekly Lab Meeting – Organoid Variability Discussion 🧬",
+        },
+    ],
+
+    "2026-01-15": [
+        {
+            id: "aurora-3",
+            title: "16:00 AURORA Steering Committee – Pre-Grant Progress Review 📊",
+        },
+    ],
+
+    "2026-01-28": [
+        {
+            id: "aurora-4",
+            title: "21:00 AURORA Data Analysis Session (Late Lab Session) 🌙📈",
+        },
+    ],
+
+    "2026-02-03": [
+        {
+            id: "aurora-5",
+            title: "08:30 AURORA Rapid Pilot Planning Session ⚡",
+        },
+        {
+            id: "aurora-6",
+            title: "11:00 Compliance Review – Animal Use Audit 🔍🐭",
+        },
+    ],
+
+    "2026-02-09": [
+        {
+            id: "aurora-7",
+            title: "19:00 In Vivo Experiment Setup – Condition B Trial 🧪⚠️",
+        },
+        {
+            id: "aurora-8",
+            title: "22:00 Figure Preparation Session – Data Consolidation 📊🧠",
+        },
+    ],
+
+    "2026-02-20": [
+        {
+            id: "aurora-9",
+            title: "09:00 Internal Figure Validation Meeting 📉",
+        },
+        {
+            id: "aurora-10",
+            title: "11:00 Follow-up Discussion 💬",
+        },
+    ],
+
+    "2026-03-11": [
+        {
+            id: "aurora-11",
+            title: "AURORA Pre-Submission Review – Grant Readiness Meeting 🚀",
+        },
+    ],
 };
 
 export function CalendarApp() {

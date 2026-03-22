@@ -31,7 +31,7 @@ export function AuroraProjectPage({ safari }: { safari: SafariController }) {
                         🔒 Raw dataset
                     </div>
                     <div className="text-(--text-secondary)">
-                        Access restricted — PI validation required
+                        Access restricted
                     </div>
                 </div>
 
@@ -39,15 +39,6 @@ export function AuroraProjectPage({ safari }: { safari: SafariController }) {
                     <div className="font-semibold">scRNA-seq analysis</div>
                     <div className="text-(--text-secondary)">
                         Last run: 3 days ago
-                    </div>
-                </div>
-
-                <div className="rounded border border-yellow-500/40 bg-yellow-500/10 p-4 shadow">
-                    <div className="font-semibold text-yellow-600">
-                        Data inconsistency detected
-                    </div>
-                    <div className="text-sm text-yellow-700">
-                        Some replicates show unexpected variance
                     </div>
                 </div>
 

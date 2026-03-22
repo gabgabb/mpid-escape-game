@@ -6,19 +6,13 @@ import { gameEngine } from "../game-engine";
 gameEngine.register({
     id: "end-act-2",
 
-    run(ctx) {
+    run() {
         const state = useDesktopStore.getState();
         if (state.progress.flags["endAct2"]) return;
-
-        const delay = (ms: number): Promise<void> =>
-            new Promise((resolve) => setTimeout(resolve, ms));
 
         setTimeout(() => {
             playChatSequence({
                 steps: END_ACT_2,
-                conversationId: "dm-unknown",
-                dispatch: ctx.dispatchChat,
-                delay,
             });
 
             state.setGameFlag("endAct2");

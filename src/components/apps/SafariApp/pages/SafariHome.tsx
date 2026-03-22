@@ -20,7 +20,7 @@ export function SafariHome({ safari }: { safari: SafariController }) {
                 alt="Safari background"
                 fill
                 priority
-                sizes="100vw"
+                sizes="80vw"
                 className="object-cover"
             />
             <div className="absolute inset-0" />
@@ -87,6 +87,7 @@ export function SafariHome({ safari }: { safari: SafariController }) {
                             alt="ChatGPT"
                             width={64}
                             height={64}
+                            loading={"eager"}
                             className="size-16 rounded-xl"
                         />
                         <span className="text-xs text-white">ChatGPT</span>
@@ -103,6 +104,7 @@ export function SafariHome({ safari }: { safari: SafariController }) {
                             alt="Google"
                             width={64}
                             height={64}
+                            loading={"eager"}
                             className="size-16 rounded-xl"
                         />
                         <span className="text-xs text-white">Google</span>

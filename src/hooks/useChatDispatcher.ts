@@ -23,14 +23,14 @@ export function dispatchChatEvent(event: ChatEvent) {
                     event.message,
                 ),
             );
-
-            notify({
-                title: "Unknown",
-                message: event.message.content,
-                app: "slack",
-                conversationId: event.conversationId,
-            });
-
+            if (event.message.authorId !== "player") {
+                notify({
+                    title: "Unknown",
+                    message: event.message.content,
+                    app: "slack",
+                    conversationId: event.conversationId,
+                });
+            }
             break;
     }
 }
