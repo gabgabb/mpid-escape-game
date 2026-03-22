@@ -27,6 +27,8 @@ export function notify({ title, message, app, conversationId }: Notification) {
                             src={icon}
                             alt={`${app} icon`}
                             fill
+                            width={36}
+                            height={36}
                             className="object-contain"
                         />
                     ) : (
