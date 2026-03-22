@@ -1,3 +1,4 @@
+import { gameEngine } from "@/src/core/game/game-engine";
 import { QUESTIONS } from "@/src/core/game/qcmQuestions";
 import { useDesktopStore } from "@/src/store/desktop-store";
 import clsx from "clsx";
@@ -47,6 +48,10 @@ export function QCMPage() {
             setFinished(true);
             setGameFlag("qcm-finished");
             setQcmScore(score);
+
+            setTimeout(() => {
+                gameEngine.trigger("end-act-3");
+            }, 4000);
         }
     }
 

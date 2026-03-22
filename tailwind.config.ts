@@ -1,10 +1,12 @@
+import typography from "@tailwindcss/typography";
+
 const config = {
     content: [
         "./src/_components/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/app/*.{js,ts,jsx,tsx,mdx}",
+        "./src/**/*.{js,ts,jsx,tsx,mdx}",
     ],
     darkMode: "class",
-    plugins: [],
+    plugins: [typography],
 };
 
 export default config;

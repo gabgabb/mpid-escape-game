@@ -72,24 +72,26 @@ const root: FsNode = {
                                     type: "file",
                                     content: "",
                                 },
-                                "cover-letter.txt": {
-                                    type: "file",
-                                    content: "Dear recruiter...",
-                                },
+
                                 scRNAseq: {
                                     type: "dir",
                                     children: {
-                                        "pancreas_dev_dataset.h5ad": {
+                                        "celltype_by_paper_markers.csv": {
+                                            type: "file",
+                                            content: "",
+                                        },
+                                        "DimPlot_UMAP_by_disease_res_0.2.pdf": {
                                             type: "file",
                                             content: "",
                                         },
 
-                                        "cluster_annotations.csv": {
-                                            type: "file",
-                                            content: "cell_type,cluster_id",
-                                        },
+                                        "DimPlot_UMAP_by_technology_res_0.2.pdf":
+                                            {
+                                                type: "file",
+                                                content: "",
+                                            },
 
-                                        "cell_metadata.tsv": {
+                                        "DimPlot_UMAP_clusters_res_0.2.pdf": {
                                             type: "file",
                                             content: "",
                                         },
@@ -98,20 +100,31 @@ const root: FsNode = {
                                 Microscopy: {
                                     type: "dir",
                                     children: {
-                                        "organoid_day14.tif": {
+                                        "Picture_for_slide_GFP.webp": {
                                             type: "file",
                                             content: "",
                                         },
-
-                                        "endothelial_tracking.lif": {
+                                        "Picture_for_slide_Merge.webp": {
                                             type: "file",
                                             content: "",
                                         },
-
-                                        "confocal_stack_07.czi": {
+                                        "Picture_for_slide_nuclei.webp": {
                                             type: "file",
                                             content: "",
                                         },
+                                        "Picture_for_slide_mCherry.webp": {
+                                            type: "file",
+                                            content: "",
+                                        },
+                                        "Picture_for_slide_nuclei_GFP.webp": {
+                                            type: "file",
+                                            content: "",
+                                        },
+                                        "Picture_for_slide_nuclei_mCherry.webp":
+                                            {
+                                                type: "file",
+                                                content: "",
+                                            },
                                     },
                                 },
                                 Publications: {
@@ -162,25 +175,16 @@ const root: FsNode = {
                                 Analysis: {
                                     type: "dir",
                                     children: {
-                                        "scanpy_pipeline.py": {
+                                        "PCA_plots.rtf": {
                                             type: "file",
-                                            content: `
-import scanpy as sc
-adata = sc.read_h5ad("pancreas_dev_dataset.h5ad")
-sc.pp.normalize_total(adata)
-sc.tl.umap(adata)
-`,
+                                            content: "",
+                                        },
+                                        "WGCNA_draft_code.rtf": {
+                                            type: "file",
+                                            content: "",
                                         },
 
-                                        "wgcna_network.R": {
-                                            type: "file",
-                                            content: `
-library(WGCNA)
-# gene coexpression network
-`,
-                                        },
-
-                                        "regulon_analysis_SCENIC.ipynb": {
+                                        "WGCNA_timecourse.rtf": {
                                             type: "file",
                                             content: "",
                                         },
@@ -190,22 +194,13 @@ library(WGCNA)
                                 Protocols: {
                                     type: "dir",
                                     children: {
-                                        "organoid_culture_protocol.md": {
+                                        "SOP_iEC_differentiation_201125.pdf": {
                                             type: "file",
-                                            content: `
-# Human pancreatic organoid culture
-
-1. Dissociate tissue
-2. Embed in Matrigel
-3. Culture in expansion medium
-`,
+                                            content: "",
                                         },
-
-                                        "single_cell_library_prep.md": {
+                                        "SOP_micropatterning_JW.pdf": {
                                             type: "file",
-                                            content: `
-10x Genomics library preparation
-`,
+                                            content: "",
                                         },
                                     },
                                 },
@@ -307,13 +302,21 @@ export const FS = {
         };
     },
 
-    // writeFile(path: string, content: string) {
-    //     const { node } = resolvePath(root, cwd, path);
-    //     if (!node || node.type !== "file") {
-    //         throw new Error("Not a file");
-    //     }
-    //     node.content = content;
-    // },
+    writeFile(path: string[], name: string, content: string) {
+        let node: FsNode = root;
+
+        for (const p of path) {
+            if (node.type !== "dir") return;
+            node = node.children[p];
+        }
+
+        if (node.type !== "dir") return;
+
+        node.children[name] = {
+            type: "file",
+            content,
+        };
+    },
 
     // touch(name: string) {
     //     const { node } = resolvePath(root, cwd, ".");

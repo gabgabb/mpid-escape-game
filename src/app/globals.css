@@ -224,3 +224,44 @@ html.theme-switching {
         transform: translateX(0%);
     }
 }
+
+.prose {
+    @apply font-mono;
+    color: var(--text-primary);
+}
+
+.prose h1 {
+    @apply text-3xl font-bold pb-3 mb-6;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-control);
+}
+
+.prose h2 {
+    @apply text-xl font-semibold mt-8 mb-3 uppercase tracking-wider;
+    color: var(--text-secondary);
+}
+
+.prose strong {
+    color: var(--text-strong);
+}
+
+.prose hr {
+    @apply my-6;
+    border-color: var(--border-control);
+}
+
+.prose p {
+    @apply leading-relaxed;
+    color: var(--text-secondary);
+}
+
+.prose a {
+    @apply underline;
+    color: cornflowerblue;
+}
+
+.prose blockquote {
+    @apply pl-4 italic;
+    border-left: 2px solid var(--border-control);
+    color: var(--text-tertiary);
+}

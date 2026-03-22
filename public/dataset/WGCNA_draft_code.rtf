@@ -1,0 +1,89 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs26 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 exprMat <- PBMC_TC[["SCT"]]@scale.data\
+annot<- PBMC_TC$annotation\
+group <- PBMC_TC$annotation\
+\
+PBMC_TC_6_wgcna <- readRDS("C:/Users/guidoux-dhalluin-b/Documents/hdWGCNA/PBMC_TC_6/hdWGCNA_PBMC_SCT_6.rds")\
+df_6 <- PBMC_TC_6_wgcna@misc[["SCT"]][["wgcna_modules"]]\
+df_6 <- df_6[,1:2]\
+\
+markers <- split(df_6[, "gene_name"], df_6[, "module"])\
+\
+\
+options_list <- list(showGrid = F,\
+                     use_raster = T,\
+                     raster_quality = 5,\
+                     returnHeatmap = TRUE,\
+                     scale=F,\
+                     center= T,\
+                     cluster_column_slices=F,\
+                     cluster_columns = T,\
+                     column_title_rot=90,\
+                     row_title_gp=gpar(fontsize=4),\
+                     column_title_gp=gpar(fontsize=5),\
+                     border = TRUE, name="Centred Expression",\
+                     row_title_rot = 0, show_row_names = TRUE,\
+                     autoFontSizeRow = T,\
+                     cluster_rows = T,\
+                     column_split = annot)\
+\
+color_annotation = c("darkorange",  "tomato1", "steelblue2", "blue3", "indianred", "dodgerblue4", "mediumaquamarine", "sandybrown", "darkgoldenrod1", "darkkhaki", "green4", "burlywood3")\
+names(color_annotation) <-c("Presomitic mesoderm","Presegmental paraxial mesoderm", "Neuromesoderm progenitors","Mesendoderm progenitors","Cardiac mesoderm", \
+                            "Ectoderm","Axial mesoderm", "Nodal related", "Nascent mesoderm","Definitive endoderm",\
+                            "Notochord", "Endothelial cells")\
+\
+options_list[["top_annotation"]] <- HeatmapAnnotation(annot = factor(annot, levels=c(\
+  "Presomitic mesoderm","Presegmental paraxial mesoderm", "Neuromesoderm progenitors","Mesendoderm progenitors","Cardiac mesoderm", \
+  "Ectoderm","Axial mesoderm", "Nodal related", "Nascent mesoderm","Definitive endoderm",\
+  "Notochord", "Endothelial cells")), col = list(annot = color_annotation), annotation_name_side = "right")\
+\
+options_list[["show_column_names"]] <- F\
+\
+options_list[["autoFontSizeRow"]] <- T\
+options_list_separately <- options_list\
+\
+htList <- list()\
+for(marker_name in names(markers))\{\
+  uppercase_genes <- unlist(lapply(markers[[marker_name]], toupper))\
+  genes <- intersect(uppercase_genes, rownames(exprMat))\
+  options_list["row_title"] <- paste0(marker_name,"\\n",length(genes)," genes")\
+  options_list_separately["row_title"] <- paste0(marker_name,"\\n",length(genes)," genes")\
+  \
+  if (length(genes) == 0)\{\
+    next\
+  \}else\{\
+    # CREATE HEATMAP\
+    ## ALL MODULES IN 1 HEATMAP\
+    htList[[marker_name]] <- do.call("heatmap.DM3", c(list(matrix = exprMat[genes,]), options_list))\
+    options_list["top_annotation"] <- NULL\
+    \
+    ## 1 MODULE FOR 1 HEATMAP\
+    pdf(paste0("wgcna_heatmap", "/", marker_name, "_heatmap.pdf"), useDingbats = F)\
+    draw(do.call("heatmap.DM3", c(list(matrix = exprMat[genes,]), options_list_separately)))\
+    dev.off()\
+  \}\
+\}\
+\
+ht <- htList[[names(markers)[1]]]\
+if (length(names(markers)) > 1)\
+  for (cluster in names(markers)[2:length(markers)])\{\
+    if(cluster == "grey")\{\
+      next\
+    \}\
+    ht <-ht%v%htList[[cluster]]\
+  \}\
+\
+\
+\
+pdf(paste0("wgcna_heatmap", "/PBMC_TC_hsWGCNA_heatmap_sans_grey.pdf"), useDingbats = F)\
+draw(ht, cluster_columns = T, cluster_column_slices = F, clustering_method_columns="ward.D2", gap = unit(0.5, "mm"), clustering_distance_columns="pearson")\
+dev.off()\
+}

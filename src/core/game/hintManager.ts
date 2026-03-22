@@ -100,6 +100,4 @@ function checkHints(state: any, ctx: GameEventContext) {
     });
 
     state.setGameFlag(step.hintFlag);
-    console.log("hint sent");
-    console.log(step.hintFlag);
 }

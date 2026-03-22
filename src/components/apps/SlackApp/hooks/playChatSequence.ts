@@ -1,4 +1,5 @@
 import { ChatEvent } from "@/src/core/apps/chatData";
+import { getNowTime } from "@/src/helpers/getNowTime.helpers";
 
 export async function playChatSequence({
     steps,
@@ -45,9 +46,4 @@ export async function playChatSequence({
 
         await delay(step.delay);
     }
-}
-
-function getNowTime() {
-    const now = new Date();
-    return now.toTimeString().slice(0, 5);
 }

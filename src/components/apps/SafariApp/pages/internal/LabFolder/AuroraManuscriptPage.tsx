@@ -134,6 +134,27 @@ export function AuroraManuscriptPage() {
                 </div>
 
                 <div className="flex flex-col items-center overflow-auto pb-5">
+                    <div className="flex items-center justify-center gap-4 pb-5">
+                        <button
+                            disabled={pageNumber <= 1}
+                            onClick={() => changePage(pageNumber - 1)}
+                            className="rounded bg-gray-600 px-4 py-2 text-white disabled:opacity-40"
+                        >
+                            Previous
+                        </button>
+
+                        <div className="text-sm text-(--text-secondary)">
+                            Page {pageNumber} / {numPages}
+                        </div>
+
+                        <button
+                            disabled={pageNumber >= numPages}
+                            onClick={() => changePage(pageNumber + 1)}
+                            className="rounded bg-gray-600 px-4 py-2 text-white disabled:opacity-40"
+                        >
+                            Next
+                        </button>
+                    </div>
                     <div
                         className={`transition-opacity duration-500 ${
                             isReady ? "opacity-100" : "opacity-0"
@@ -158,28 +179,6 @@ export function AuroraManuscriptPage() {
                             />
                         </Document>
                     </div>
-                </div>
-
-                <div className="flex items-center justify-center gap-4 pb-20">
-                    <button
-                        disabled={pageNumber <= 1}
-                        onClick={() => changePage(pageNumber - 1)}
-                        className="rounded bg-gray-600 px-4 py-2 text-white disabled:opacity-40"
-                    >
-                        Previous
-                    </button>
-
-                    <div className="text-sm text-(--text-secondary)">
-                        Page {pageNumber} / {numPages}
-                    </div>
-
-                    <button
-                        disabled={pageNumber >= numPages}
-                        onClick={() => changePage(pageNumber + 1)}
-                        className="rounded bg-gray-600 px-4 py-2 text-white disabled:opacity-40"
-                    >
-                        Next
-                    </button>
                 </div>
             </div>
         </div>

@@ -1,7 +1,10 @@
 "use client";
 
+import { CsvViewer } from "@/src/components/apps/PreviewApp/CsvViewer";
 import { FileStorage } from "@/src/core/fs/fileStorage";
+import { resolvePublicPath } from "@/src/helpers/publicPathResolve.helpers";
 import DOMPurify from "dompurify";
+import Markdown from "marked-react";
 import { useEffect, useState } from "react";
 
 export function TextFileViewer({
@@ -13,33 +16,39 @@ export function TextFileViewer({
     const [mode, setMode] = useState<"render" | "source">("render");
 
     const ext = file.name.split(".").pop()?.toLowerCase();
-    const isHtml =
+    const isCode =
         ext === "html" || ext === "py" || ext === "R" || ext === "pynb";
+
+    const isMarkdown = ext === "md";
     const isText =
-        ext === "txt" ||
-        ext === "md" ||
-        ext === "css" ||
-        ext === "xlsx" ||
-        ext === "xls" ||
-        ext === "csv" ||
-        ext === "h5ad";
+        ext === "txt" || ext === "css" || ext === "h5ad" || ext === "rtf";
+    const isCsv = ext === "csv";
 
     useEffect(() => {
         let cancelled = false;
 
         async function load() {
             try {
+                const publicPath = resolvePublicPath(file);
+
+                if (publicPath) {
+                    const res = await fetch(publicPath);
+                    if (!res.ok) throw new Error("Fetch failed");
+
+                    const text = await res.text();
+
+                    if (!cancelled) setContent(text);
+                    return;
+                }
+
                 const text = await FileStorage.readText([
                     ...file.path,
                     file.name,
                 ]);
-                if (!cancelled) {
-                    setContent(text);
-                }
+
+                if (!cancelled) setContent(text);
             } catch {
-                if (!cancelled) {
-                    setContent("");
-                }
+                if (!cancelled) setContent("Error loading file");
             }
         }
 
@@ -48,9 +57,9 @@ export function TextFileViewer({
         return () => {
             cancelled = true;
         };
-    }, [file.name, file.path]);
+    }, [file.name, file.path.join("/")]);
 
-    if (isHtml) {
+    if (isCode) {
         const clean = DOMPurify.sanitize(content);
 
         return (
@@ -82,6 +91,10 @@ export function TextFileViewer({
         );
     }
 
+    if (isCsv) {
+        return <CsvViewer content={content} />;
+    }
+
     if (isText) {
         return (
             <div
@@ -93,6 +106,17 @@ export function TextFileViewer({
                     readOnly
                     className="bg-background h-full w-full resize-none rounded-xl border border-(--border-control) p-3 font-mono text-(--text-primary) outline-none"
                 />
+            </div>
+        );
+    }
+
+    if (isMarkdown) {
+        return (
+            <div
+                data-testid="markdown-preview"
+                className="prose bg-background h-full w-full max-w-none overflow-auto p-6"
+            >
+                <Markdown value={content} gfm={true} />
             </div>
         );
     }

@@ -45,6 +45,7 @@ export const PreviewApp: FunctionComponent<AppProps> = ({ windowId }) => {
         "xlsx",
         "h5ad",
         "csv",
+        "rtf",
     ].includes(ext ?? "");
 
     if (isImage) {
@@ -54,7 +55,7 @@ export const PreviewApp: FunctionComponent<AppProps> = ({ windowId }) => {
                 className="bg-background flex h-full w-full items-center justify-center"
             >
                 <Image
-                    src="/icones/image.webp"
+                    src={"/dataset/" + activeFile.name}
                     alt={activeFile.name}
                     width={600}
                     height={400}

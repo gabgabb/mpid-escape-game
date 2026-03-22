@@ -1,7 +1,7 @@
+import { HeaderButton } from "@/src/components/apps/SlackApp/components/Elements";
 import { Conversation, USERS } from "@/src/core/apps/chatData";
 import { InfoIcon, PinIcon, SearchIcon, User } from "lucide-react";
 import Image from "next/image";
-import { ReactNode } from "react";
 
 export function ChatHeader({
     activeConversation,
@@ -13,7 +13,7 @@ export function ChatHeader({
     const user = otherUserId ? USERS[otherUserId] : null;
 
     return (
-        <div className="flex h-16 items-center justify-between border-b border-(--border-control)/60 bg-(--sidebar) px-4 text-sm">
+        <div className="flex h-19 shrink-0 items-center justify-between border-b border-(--border-control)/60 bg-(--sidebar) px-4 text-sm">
             <div className="flex items-center gap-3">
                 {isDM ? (
                     <>
@@ -76,13 +76,5 @@ export function ChatHeader({
                 </HeaderButton>
             </div>
         </div>
-    );
-}
-
-function HeaderButton({ children }: { children: ReactNode }) {
-    return (
-        <button className="rounded p-1 hover:bg-(--border-soft)">
-            {children}
-        </button>
     );
 }
