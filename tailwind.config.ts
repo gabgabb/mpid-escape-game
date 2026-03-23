@@ -2,7 +2,7 @@ import typography from "@tailwindcss/typography";
 
 const config = {
     content: [
-        "./src/_components/**/*.{js,ts,jsx,tsx,mdx}",
+        "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
         "./src/**/*.{js,ts,jsx,tsx,mdx}",
     ],
     darkMode: "class",

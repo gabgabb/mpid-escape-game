@@ -1,5 +1,6 @@
 "use client";
 
+import { CvSkeleton } from "@/src/components/CvSkeleton";
 import React, { useEffect, useMemo, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 
@@ -30,19 +31,20 @@ export const PdfViewer = React.memo(function PdfViewer({
     return (
         <div
             data-testid="pdf-preview"
-            className="h-full w-full overflow-auto bg-(--bg-sidebar) p-4"
+            className="bg-background h-full w-full overflow-auto p-4"
         >
-            <div className="sticky top-0 z-10 mb-4 flex justify-center">
+            <div className="mb-4 flex justify-center">
                 <a
                     href={fileUrl}
                     download={fileName}
-                    className="rounded bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow hover:bg-neutral-800"
+                    className="rounded-lg border border-(--border-soft) bg-(--button-secondary-bg) px-4 py-2 text-sm font-medium text-(--button-secondary-text) shadow-sm transition-all hover:bg-(--button-secondary-hover) active:bg-(--button-secondary-active)"
                 >
                     Télécharger le PDF
                 </a>
             </div>
             <Document
                 file={fileUrl}
+                loading={<CvSkeleton width={width} />}
                 onLoadSuccess={({ numPages }) => setNumPages(numPages)}
                 className={"flex flex-col gap-4"}
             >
@@ -52,7 +54,7 @@ export const PdfViewer = React.memo(function PdfViewer({
                         pageNumber={i + 1}
                         scale={scale}
                         width={width}
-                        className="mx-auto mb-4 justify-center bg-white object-contain shadow"
+                        className="mx-auto mb-4 justify-center overflow-hidden rounded-lg border border-(--border-control) bg-white object-contain shadow-lg"
                     />
                 ))}
             </Document>
