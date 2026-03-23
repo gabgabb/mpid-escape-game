@@ -28,13 +28,13 @@ export async function handleDecision(choice: DecisionChoice) {
 async function fakeUnknownReply(messages: string[]) {
     const random = messages[Math.floor(Math.random() * messages.length)];
 
-    await simulateTyping(random, 1000);
+    await simulateTyping(random, 1400);
 }
 
 async function runEndSequence(choice: DecisionChoice) {
     const outcome = DECISION_OUTCOMES[choice];
 
-    await sendSequence(outcome, 1500);
+    await sendSequence(outcome, 2000);
     await sendSequence(FINAL_MESSAGES, 2000);
     await simulateTyping("Generating final report...", 1200);
 

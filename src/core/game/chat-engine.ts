@@ -41,7 +41,8 @@ export async function simulateTyping(content: string, delay = 1000) {
 }
 
 export async function sendSequence(messages: string[], delay: number) {
-    const newDelay = delay + Math.random() * 400;
+    const newDelay = delay + Math.random() * 600;
+
     for (const msg of messages) {
         await new Promise<void>((resolve) => {
             dispatchChatEvent({

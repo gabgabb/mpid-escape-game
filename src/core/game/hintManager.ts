@@ -8,7 +8,6 @@ import {
     HINT_SEQUENCE_AFTER_INTRO_4_8,
     HINT_SEQUENCE_AFTER_INTRO_5,
 } from "@/src/core/apps/chatData";
-import { GameEventContext } from "@/src/core/game/game-engine";
 import { useDesktopStore } from "@/src/store/desktop-store";
 
 const HINT_FLOW = [
@@ -16,47 +15,47 @@ const HINT_FLOW = [
         flag: "safariOpened",
         hintFlag: "hintSafariSent",
         sequence: HINT_SEQUENCE_AFTER_INTRO_1,
-        timeout: 180000,
+        timeout: 360000,
     },
     {
         flag: "labFolderVisited",
         hintFlag: "hintLabfolderSent",
         sequence: HINT_SEQUENCE_AFTER_INTRO_2,
-        timeout: 180000,
+        timeout: 360000,
     },
     {
         flag: "userAuthenticated",
         hintFlag: "hintAuthSent",
         sequence: HINT_SEQUENCE_AFTER_INTRO_3,
-        timeout: 180000,
+        timeout: 360000,
     },
     {
         flag: "auroraDatasetUnlocked",
         hintFlag: "hintDatasetSent",
         sequence: HINT_SEQUENCE_AFTER_INTRO_4,
-        timeout: 180000,
+        timeout: 360000,
     },
     {
         flag: "manuscriptFullyRead",
         hintFlag: "hintManuscriptFullyReadSent",
         sequence: HINT_SEQUENCE_AFTER_INTRO_4_5,
-        timeout: 180000,
+        timeout: 360000,
     },
     {
         flag: "datasetOpened",
         hintFlag: "hintDatasetOpenedSent",
         sequence: HINT_SEQUENCE_AFTER_INTRO_4_8,
-        timeout: 180000,
+        timeout: 360000,
     },
     {
         flag: "terminalUsed",
         hintFlag: "hintHpcCommand",
         sequence: HINT_SEQUENCE_AFTER_INTRO_5,
-        timeout: 180000,
+        timeout: 360000,
     },
 ];
 
-export function startHintSystem(ctx: GameEventContext) {
+export function startHintSystem() {
     const state = useDesktopStore.getState();
 
     if (!state.progress.currentStepIndex) {
@@ -68,7 +67,7 @@ export function startHintSystem(ctx: GameEventContext) {
         const state = useDesktopStore.getState();
 
         updateProgress(state);
-        checkHints(state, ctx);
+        checkHints(state);
     }, 10000);
 }
 
@@ -82,7 +81,7 @@ function updateProgress(state: any) {
     }
 }
 
-function checkHints(state: any, ctx: GameEventContext) {
+function checkHints(state: any) {
     const step = HINT_FLOW[state.progress.currentStepIndex];
     if (!step) return;
 
