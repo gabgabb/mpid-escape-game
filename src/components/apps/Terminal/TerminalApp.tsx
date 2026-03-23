@@ -76,11 +76,6 @@ export function TerminalApp() {
     async function runCommand(raw: string) {
         const cmd = raw.trim();
         if (!cmd) return;
-        const state = useDesktopStore.getState();
-
-        if (state.progress.flags["hintDatasetSent"]) {
-            state.progress.flags["terminalUsed"] = true;
-        }
 
         if (hpcStage === "password") {
             push("out", "Password:");
@@ -193,6 +188,7 @@ export function TerminalApp() {
 
             case "login": {
                 const state = useDesktopStore.getState();
+                state.progress.flags["terminalUsed"] = true;
 
                 if (state.progress.flags["commandLineSent"]) {
                     push("err", "Already logged in");

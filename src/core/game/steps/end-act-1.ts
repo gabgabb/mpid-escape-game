@@ -14,7 +14,7 @@ gameEngine.register({
             playChatSequence({
                 steps: END_ACT_1,
             });
-        }, 8000);
+        }, 13000);
 
         state.setGameFlag("endAct1");
     },
