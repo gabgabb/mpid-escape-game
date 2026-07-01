@@ -247,7 +247,9 @@ export function IdrPage({ safari }: { safari: SafariController }) {
                                     }
 
                                     setDragged(animal);
-                                    setDraggedId(animal.id);
+                                    setTimeout(() => {
+                                        setDraggedId(animal.id);
+                                    }, 10);
                                 }}
                                 onDragEnd={() => {
                                     setDragged(null);
