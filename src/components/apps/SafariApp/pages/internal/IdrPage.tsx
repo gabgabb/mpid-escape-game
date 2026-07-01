@@ -43,6 +43,7 @@ export function IdrPage({ safari }: { safari: SafariController }) {
     const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
     const [phase, setPhase] = useState<Phase>("idle");
     const [loadingText, setLoadingText] = useState<string>('"Initializing..."');
+    const [numFailed, setNumFailed] = useState<number>(0);
 
     const state = useDesktopStore.getState();
     const isResolved = state.progress.flags["idr-resolved"];
@@ -72,6 +73,7 @@ export function IdrPage({ safari }: { safari: SafariController }) {
 
     function validate() {
         const filledSlots = slots.filter((s) => s !== null);
+        state.setGameFlag("idr-used");
 
         if (filledSlots.length < 4) {
             toast.error("You must fill all 4 slots before validating", {
@@ -98,6 +100,21 @@ export function IdrPage({ safari }: { safari: SafariController }) {
                 setPhase("resolved");
                 setPhase("button");
             }, 9000);
+        } else {
+            toast.error("The sequence is not correct.", {
+                autoClose: 4000,
+                containerId: "safari",
+            });
+            if (numFailed === 1) {
+                gameEngine.trigger("help-idr-1");
+            }
+            if (numFailed === 2) {
+                gameEngine.trigger("help-idr-2");
+            }
+            if (numFailed === 3) {
+                gameEngine.trigger("help-idr-3");
+            }
+            setNumFailed(numFailed + 1);
         }
     }
 

@@ -22,7 +22,7 @@ export async function handleDecision(choice: DecisionChoice) {
     store.setDecisionChoice(choice);
 
     sendMessage("Decision: " + choice, "player");
-    await simulateTyping("Decision acknowledged. Enter validation code.");
+    await simulateTyping("Decision acknowledged. Enter the code.");
 }
 
 async function fakeUnknownReply(messages: string[]) {
@@ -47,7 +47,6 @@ export async function handlePlayerMessage(input: string) {
     const store = useDesktopStore.getState();
     const { slackDecision } = store.slack;
 
-    const normalizedInput = input.trim().toLowerCase();
     sendMessage(input, "player");
 
     if (!slackDecision.choice) {
@@ -60,8 +59,7 @@ export async function handlePlayerMessage(input: string) {
         ]);
         return;
     }
-
-    if (normalizedInput === EXPECTED_CODE) {
+    if (input === EXPECTED_CODE) {
         store.setGameFlag("decisionValidated");
         store.setFinishedAt(Date.now());
 

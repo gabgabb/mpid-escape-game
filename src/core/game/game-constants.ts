@@ -1,8 +1,7 @@
 export const HINTS = [
-    "You have carried the code from the beginning.",
-    "Access was always personal. The system recognizes hierarchy.",
-    "Read the first digit of each clearance level.",
-    "Ascending clearance level. 2 primary digits only.",
+    "You have already use the code.",
+    "This is something you all have in common.",
+    "Remember how you logged into the labfolder.",
 ];
 
 export const DECISION_OUTCOMES = {
@@ -29,4 +28,4 @@ export const FINAL_MESSAGES = [
     "What would you have done differently?",
 ];
 
-export const EXPECTED_CODE = "2408318954";
+export const EXPECTED_CODE = "In7egr!ty#42";
