@@ -850,13 +850,15 @@ export const HINT_SEQUENCE_AFTER_INTRO_3 = [
     },
     {
         authorId: "unknown",
-        content: "Reorder the protocol pages.",
+        content:
+            "Reorder the protocol pages. You need to be sure that you buffer is ready before dissecting.",
         typing: 3500,
         delay: 4000,
     },
     {
         authorId: "unknown",
-        content: "Are you sure that everything is written with the same pen?",
+        content:
+            "Do you have light sources that operate outside the visible spectrum?",
         typing: 3000,
         delay: 4000,
     },
@@ -932,6 +934,60 @@ export const HINT_SEQUENCE_AFTER_INTRO_5 = [
         authorId: "unknown",
         content: "Try accessing the HPC terminal and verify the data.",
         typing: 3000,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content:
+            "Who is the bioinformatic expert in the lab? May be he can login.",
+        typing: 3000,
+        delay: 2000,
+    },
+];
+
+export const HINT_IDR_FAILED_1 = [
+    {
+        authorId: "unknown",
+        content: "The submission failed.",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content: "Try to focus on the actions.",
+        typing: 2500,
+        delay: 2000,
+    },
+];
+
+export const HINT_IDR_FAILED_2 = [
+    {
+        authorId: "unknown",
+        content: "The submission failed again.",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content: "Let's try a different approach.",
+        typing: 2500,
+        delay: 2000,
+    },
+    {
+        authorId: "unknown",
+        content:
+            "Can you remind me which mammal was the first genetically engineered ?",
+        typing: 2500,
+        delay: 2000,
+    },
+];
+
+export const HINT_IDR_FAILED_3 = [
+    {
+        authorId: "unknown",
+        content:
+            "I keep forgetting which lab animal enriched housing because of its complex social structure ?",
+        typing: 2500,
         delay: 2000,
     },
 ];
